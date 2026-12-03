@@ -480,6 +480,8 @@
   .company-scope p { color: var(--muted); margin-block: 8px 12px; }
   .page-block.contact .section-heading { margin-bottom: 0; }
   @media (max-width: 1150px) {
+    html:has(.mobile-menu[open]) { overflow: hidden; overscroll-behavior: none; }
+    .mobile-nav { overscroll-behavior-y: contain; }
     .menu, .header-inner > .button { display: none; }
     .mobile-menu { display: block; }
     .header-inner { min-height: 61px; }
