@@ -87,12 +87,29 @@
 .study-verdict p:first-child { margin-top: 0; }
 .scope-links { display: flex; flex-wrap: wrap; column-gap: 18px; margin-bottom: 8px; }
 .scope-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--violet); font-weight: 650; }
+.project-budget { display:grid; grid-template-columns:minmax(0, .85fr) minmax(0, 1.15fr); gap:clamp(16px,4vw,48px); border-top:1px solid var(--line); padding-block:clamp(24px,4vw,48px); scroll-margin-top:90px; }
+.project-budget h2 { font-size:clamp(1.3rem,2vw,1.8rem); }
+.project-budget p { max-width:64ch; color:var(--muted); line-height:1.55; }
+.project-budget .budget-value { color:var(--ink); margin-top:12px; font-size:clamp(1.9rem,4vw,3rem); font-weight:650; line-height:1.1; font-variant-numeric:tabular-nums; }
+.project-budget p + p, .project-budget .button { margin-top:12px; }
+.home-contact { display:flex; flex-wrap:wrap; align-items:center; gap:12px 24px; }
+.lab-directions { margin-block:clamp(36px,6vw,80px); scroll-margin-top:90px; }
+#lab-handover { scroll-margin-top:90px; }
+.lab-directions h2 { font-size:clamp(1.6rem,3vw,2.65rem); line-height:1.15; max-width:32ch; }
+.lab-directions > p { max-width:70ch; margin-block:12px 24px; color:var(--muted); }
+.lab-directions details { border-top:1px solid var(--line); }
+.lab-directions details:last-child { border-bottom:1px solid var(--line); }
+.lab-directions summary { cursor:pointer; padding:16px 4px; font-size:clamp(1.04rem,1.8vw,1.3rem); font-weight:650; }
+.lab-directions summary::marker { color:var(--violet); }
+.lab-directions summary:focus-visible { outline:2px solid var(--violet); }
+.lab-directions details > div { max-width:78ch; padding:0 4px 20px; }
+.lab-directions details p + p { margin-top:8px; }
 :is(#version-scheme, #version-comparison, #session-analysis, #channel-reading, #engineering-apps, #displacement-session, #upgrade-scope) { scroll-margin-block-start: 90px; }
 @media(min-width: 981px) {
   .light-software .software-intro { align-self: start; padding-block-start: 20px; }
 }
 @media(max-width:760px) {
-  .app-work article, .hero-reading, .study-verdict { grid-template-columns: minmax(0, 1fr); }
+  .app-work article, .hero-reading, .study-verdict, .project-budget { grid-template-columns: minmax(0, 1fr); }
   .hero-reading > div + div { border-top: 1px solid var(--line); padding-top: 16px; }
   .app-work article { gap: 8px; }
   .study-verdict { gap: 10px; }

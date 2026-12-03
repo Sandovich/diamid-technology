@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="assets/light.css?v=2">
   <script src="assets/site.js?v=9" defer></script>
 <link rel="stylesheet" href="assets/customer.css?v=1">
+<link rel="stylesheet" href="assets/measurement-study.css">
 <script defer src="assets/hairline-kernel.js"></script>
 <script defer src="assets/interactive-figure.js"></script>
 <script defer src="assets/thermal-cycle.js"></script>
@@ -72,7 +73,7 @@
 <img alt="Измеряемая поверхность и оптическое сечение" decoding="async" height="992" loading="lazy" sizes="(max-width: 760px) calc(100vw - 40px), 600px" src="assets/application-surface-light.webp" srcset="assets/application-surface-light-800.webp 800w, assets/application-surface-light.webp 1586w" width="1586"/><figcaption class="caption">Концептуальная иллюстрация</figcaption>
 </figure></div>
 
-<nav class="case-links" aria-label="Примеры измерительных задач"><a href="#thermal-cycle">Температурный цикл ↓</a><a href="#stand-cycle">Автоматизация стенда ↓</a><a href="#optical-control">Контроль геометрии ↓</a></nav>
+<nav class="case-links" aria-label="Примеры измерительных задач"><a href="#thermal-cycle">Температурный цикл ↓</a><a href="#stand-cycle">Автоматизация стенда ↓</a><a href="#optical-control">Контроль геометрии ↓</a><a href="#lab-directions">Задачи лабораторий ↓</a></nav>
 <div class="scenario-grid">
 <article class="scenario-card">
 <div class="scenario-art"><img alt="" decoding="async" height="992" loading="lazy" sizes="(max-width: 760px) calc(100vw - 40px), 600px" src="assets/engineering-assembly-light.webp" srcset="assets/engineering-assembly-light-800.webp 800w, assets/engineering-assembly-light.webp 1586w" width="1586"/></div>
@@ -118,6 +119,14 @@
 </ol>
 </div>
 </article>
+<section class="lab-directions" id="lab-directions" aria-labelledby="lab-directions-title">
+  <h2 id="lab-directions-title">Какое ПО можно разработать для лаборатории</h2>
+  <p>Выберите измерительную задачу. Для оценки проекта понадобятся методика, описание интерфейса прибора и пример записи, на которой можно проверить расчёт.</p>
+  <details open><summary>Тепловое расширение твёрдых тел</summary><div><p>Объединить в одной записи температуру образца и изменение его длины. Инженер сможет раздельно просматривать ветви нагрева и охлаждения, выбирать интервал и видеть, какие точки вошли в расчёт.</p><p><strong>Результат.</strong> График удлинения от температуры и средний коэффициент линейного расширения на выбранном интервале. Для проверки сохраняются исходная длина, температурные границы и применённые по методике поправки.</p></div></details>
+  <details><summary>Газоанализаторы и опорные смеси</summary><div><p>Связать отклик каждого канала с компонентом, единицей величины и аттестованным значением смеси по паспорту. На графике оператор проверит участок стабилизации перед усреднением.</p><p><strong>Результат.</strong> Ведомость отклонений по компонентам и точкам диапазона. Для каждой строки доступны паспорт смеси, исходный ряд и интервал расчёта.</p></div></details>
+  <details><summary>Атомно-абсорбционная спектрометрия</summary><div><p>Импортировать измерения холостой пробы, градуировочных растворов, контрольного образца и исследуемой пробы. Связать серию с определяемым элементом, градуировкой и коэффициентом разбавления.</p><p><strong>Результат.</strong> Градуировочная зависимость, расхождение на контрольном образце и таблица концентраций. Сигнал за пределами рабочего диапазона получает отдельную отметку.</p></div></details>
+  <details><summary>Сличение расходомеров на жидкостном стенде</summary><div><p>Синхронизировать показания рабочего прибора и эталона сравнения на одном интервале пролива. Для каждого режима сохранять длительность, температуру жидкости, значения объёма или массы и причину исключения нештатного прогона.</p><p><strong>Результат.</strong> Относительное отклонение по точкам расхода и разброс повторных прогонов. По строке протокола можно восстановить обе исходные записи.</p></div></details>
+</section>
 <div class="actions section-actions centered"><a class="button" href="contacts.html">Обсудить измерительную задачу <span aria-hidden="true">↗</span></a></div>
 </div>
 </section>
