@@ -45,6 +45,16 @@ const referenceResultAxis = {
 };
 const axisNumber = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 2 });
 const tableNumber = new Intl.NumberFormat('ru-RU', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const profileSamples = Array.from({ length: 201 }, (_, index) => {
+  const position = index / 100;
+  const envelope = .28 + .2 * Math.exp(-((position - .91) ** 2) / .04);
+  const signal = envelope * Math.sin(position * 12.6 - .7) + .21 * Math.sin(position * 65) + .1 * Math.sin(position * 114);
+  return [position, signal];
+});
+const profileAxis = {
+  x: [0, 2.2], y: [-1.12, 1.12], xTicks: [0, .5, 1, 1.5, 2], yTicks: [-1, 0, 1],
+  xLabel: 'x, мм'
+};
 
 function paintMeasurement(canvas) {
   const { width, height } = canvas.getBoundingClientRect();
@@ -59,6 +69,19 @@ function paintMeasurement(canvas) {
   switch (canvas.dataset.chart) {
     case 'surface':
       paintSurface(context, width, height);
+      break;
+    case 'reference-surface':
+      paintReferenceSurface(context, width, height, font);
+      break;
+    case 'profile-signal':
+      paintPlot(context, width, height, font, profileAxis, [
+        { samples: profileSamples, color: '#7650cb', width: 1.05 }
+      ]);
+      break;
+    case 'profile-signal-dark':
+      paintPlot(context, width, height, font, {
+        ...profileAxis, gridColor: '#ffffff35', labelColor: '#f4efff'
+      }, [{ samples: profileSamples, color: '#57dcf2', width: 1.25 }]);
       break;
     case 'reference-signal':
       paintPlot(context, width, height, font, referenceSignalAxis, [
@@ -76,7 +99,7 @@ function paintMeasurement(canvas) {
 }
 
 function paintPlot(context, width, height, font, axis, series, compact = false) {
-  const left = compact ? 7 : 43;
+  const left = compact ? 7 : axis.xLabel ? 32 : 43;
   const right = width - (compact ? 7 : 13);
   const top = 7;
   const bottom = height - (compact ? 7 : 24);
@@ -87,7 +110,7 @@ function paintPlot(context, width, height, font, axis, series, compact = false) 
     context.fillStyle = '#efebfb';
     for (const [start, end] of axis.windows) context.fillRect(x(start), top, x(end) - x(start), bottom - top);
   }
-  context.strokeStyle = '#dfdceb';
+  context.strokeStyle = axis.gridColor || '#dfdceb';
   context.lineWidth = 1;
   context.beginPath();
   for (const tick of axis.xTicks) {
@@ -100,13 +123,17 @@ function paintPlot(context, width, height, font, axis, series, compact = false) 
   }
   context.stroke();
   if (!compact) {
-    context.font = `500 12px ${font}`;
-    context.fillStyle = '#4c435e';
+    context.font = `500 ${axis.xLabel ? 9 : 12}px ${font}`;
+    context.fillStyle = axis.labelColor || '#4c435e';
     context.textAlign = 'right';
     context.textBaseline = 'middle';
     for (const tick of axis.yTicks) context.fillText(axisNumber.format(tick), left - 6, y(tick));
     context.textAlign = 'center';
     for (const tick of axis.xTicks) context.fillText(axisNumber.format(tick), x(tick), bottom + 12);
+    if (axis.xLabel) {
+      context.textAlign = 'right';
+      context.fillText(axis.xLabel, right, bottom + 22);
+    }
   }
   for (const line of series) {
     context.beginPath();
@@ -168,6 +195,67 @@ function paintSurface(context, width, height) {
   context.stroke();
 }
 
+function paintReferenceSurface(context, width, height, font) {
+  const steps = 30;
+  const project = (x, y, z) => [width * (.41 + .55 * x - .26 * y), height * (.45 + .30 * y - .11 * x - .36 * z)];
+  const heightAt = (x, y) => {
+    const peaks = .86 * Math.exp(-((x - .63) ** 2 + (y - .43) ** 2) * 17);
+    return peaks + .31 * Math.sin(12 * x + 7 * y) + .18 * Math.sin(9 * y - 4 * x);
+  };
+  const drawPath = (points, close = false) => {
+    context.beginPath();
+    for (const point of points) context.lineTo(...point);
+    if (close) context.closePath();
+  };
+  context.lineWidth = .65;
+  for (let i = 0; i <= 5; i++) {
+    const t = i / 5;
+    context.strokeStyle = '#afa2d333';
+    drawPath([project(t, 1, -.76), project(t, 0, -.76), project(t, 0, 1.2)]);
+    context.stroke();
+    drawPath([project(1, t, -.76), project(0, t, -.76), project(0, t, 1.2)]);
+    context.stroke();
+    drawPath([project(0, 1, t * 1.96 - .76), project(0, 0, t * 1.96 - .76), project(1, 0, t * 1.96 - .76)]);
+    context.stroke();
+  }
+  for (let row = 0; row < steps; row++) {
+    for (let column = steps - 1; column >= 0; column--) {
+      const x = column / steps;
+      const y = row / steps;
+      const z = heightAt(x, y);
+      const step = 1 / steps;
+      drawPath([[x, y], [x + step, y], [x + step, y + step], [x, y + step]]
+        .map(([u, v]) => project(u, v, heightAt(u, v))), true);
+      context.fillStyle = `hsl(256 77% ${79 - 23 * z}%)`;
+      context.fill();
+      context.strokeStyle = 'rgb(112 75 188 / 33%)';
+      context.lineWidth = .48;
+      context.stroke();
+    }
+  }
+  const crossSection = .62;
+  drawPath(Array.from({ length: 81 }, (_, index) => {
+    const x = index / 80;
+    return project(x, crossSection, heightAt(x, crossSection));
+  }));
+  context.strokeStyle = '#13c5e1';
+  context.lineWidth = Math.max(1.05, width / 190);
+  context.stroke();
+  context.font = `600 8px ${font}`;
+  context.fillStyle = '#4c435e';
+  const labels = [
+    [0, 1, -.76, '0', -6, 9], [.5, 1, -.76, '1', 0, 9], [1, 1, -.76, '2', 4, 9],
+    [1, .52, -.76, '1', 5, 0], [1, 0, -.76, '0', 5, 0],
+    [0, 1, .93, 'z, мкм', -29, -7], [0, 1, .7, '4', -12, 0],
+    [0, 1, 0, '0', -12, 0], [0, 1, -.76, '−4', -15, 0],
+    [.62, 1, -.76, 'x, мм', 1, 17], [1, .42, -.76, 'y, мм', 9, 15]
+  ];
+  for (const [x, y, z, label, dx, dy] of labels) {
+    const [px, py] = project(x, y, z);
+    context.fillText(label, px + dx, py + dy);
+  }
+}
+
 const measurementCharts = new ResizeObserver(entries => {
   for (const { target } of entries) paintMeasurement(target);
 });
@@ -177,9 +265,27 @@ for (const chart of measurementCanvases) {
 }
 document.fonts.ready.then(() => measurementCanvases.forEach(paintMeasurement));
 
+const referenceStage = document.querySelector('.reference-stage');
+if (referenceStage) {
+  const scaleReference = () => {
+    const width = referenceStage.clientWidth;
+    if (!width) return;
+    const scale = width / 1280;
+    document.body.style.setProperty('--reference-unit', `${scale}px`);
+    referenceStage.style.setProperty('--reference-scale', scale);
+    for (const canvas of referenceStage.querySelectorAll('canvas')) paintMeasurement(canvas);
+  };
+  new ResizeObserver(scaleReference).observe(referenceStage);
+  scaleReference();
+}
+
 const displacement = averageInWindow(positionSamples, 8, 10) - averageInWindow(positionSamples, 0, 2);
+const displacementValue = tableNumber.format(displacement);
 for (const reading of document.querySelectorAll('[data-displacement]')) {
-  reading.textContent = `${tableNumber.format(displacement)} мкм`;
+  reading.textContent = `${displacementValue} мкм`;
+}
+for (const reading of document.querySelectorAll('[data-displacement-value]')) {
+  reading.textContent = displacementValue;
 }
 
 const referenceChart = document.querySelector('.chart[data-chart]');

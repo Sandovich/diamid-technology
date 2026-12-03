@@ -8,8 +8,9 @@
   <title>Разработка ПО для измерений — Диамид Технолоджи</title>
   <link rel="stylesheet" href="assets/site.css?v=7">
   <link rel="stylesheet" href="assets/light.css?v=2">
+  <link rel="stylesheet" href="assets/desktop-hero.css?v=1">
   <script src="assets/site.js?v=8" defer></script>
-  <script src="assets/measurement.js?v=2" defer></script>
+  <script src="assets/measurement.js?v=3" defer></script>
 </head>
 <body id="top" class="home-page">
   <a class="skip button" href="#content">Перейти к содержанию</a>
@@ -25,14 +26,11 @@
         <details class="nav-group"><summary>Оборудование</summary><div class="nav-flyout">
           <a href="engineering.html"><strong>Интеграция и схемы</strong><small>Связь приборной части с ПО.</small></a>
           <a href="equipment.html"><strong>Оборудование и рабочее место</strong><small>Измерительный модуль и интерфейс оператора.</small></a>
+          <a href="application.html"><strong>Применение</strong><small>Сценарии измерений и оптического контроля.</small></a>
+          <a href="docs.html"><strong>Документы</strong><small>Схемы и опросный лист.</small></a>
         </div></details>
-        <a href="application.html">Применение</a>
-        <a href="docs.html">Документы</a>
-        <details class="nav-group"><summary>Компания</summary><div class="nav-flyout">
-          <a href="about.html"><strong>О нас</strong><small>Специализация и направления работы.</small></a>
-          <a href="workflow.html"><strong>Этапы работы</strong><small>От требований до передачи программы.</small></a>
-          <a href="contacts.html"><strong>Контакты</strong><small>Телефон, почта и реквизиты.</small></a>
-        </div></details>
+        <a href="about.html">Компания</a>
+        <a href="contacts.html">Контакты</a>
       </nav>
       <a class="button small" href="contacts.html">Обсудить задачу <span aria-hidden="true">↗</span></a>
       <details class="mobile-menu">
@@ -62,11 +60,20 @@
   <main class="light-page light-index" id="content" tabindex="-1">
 <section aria-labelledby="main-title" class="light-home-hero page-block">
 <div class="wrap light-home-intro">
-<div><p class="code label">Аналитическое приборостроение</p><h1 id="main-title">Разработка ПО<br/>для измерений</h1></div>
-<p class="lead">Разрабатываем ПО для высокоточных средств измерений, аналитических приборов и эталонных комплексов.</p>
+<div>
+  <p class="code label home-compact-only">Аналитическое приборостроение</p>
+  <h1 id="main-title">
+    <span class="home-compact-only">Разработка ПО<br>для измерений</span>
+    <span class="home-desktop-only">Программное обеспечение<br>для точных измерений.</span>
+  </h1>
+</div>
+<p class="lead">
+  <span class="home-compact-only">Разрабатываем ПО для высокоточных средств измерений, аналитических приборов и эталонных комплексов.</span>
+  <span class="home-desktop-only">От сигнала прибора —<br>к понятному результату.</span>
+</p>
 <div class="actions">
-<a class="button" href="contacts.html">Обсудить задачу <span aria-hidden="true">↗</span></a>
-<a class="text-action" href="software.html">Возможности ПО <span aria-hidden="true">↗</span></a>
+<a class="button" href="contacts.html"><span class="home-compact-only">Обсудить задачу</span><span class="home-desktop-only">Обсудить проект</span> <span aria-hidden="true">↗</span></a>
+<a class="text-action home-compact-only" href="software.html">Возможности ПО <span aria-hidden="true">↗</span></a>
 </div>
 </div>
 <figure class="light-home-figure">
@@ -84,7 +91,61 @@
 </div>
 <figcaption class="caption">Концепция интерфейса · модельные данные</figcaption>
 </figure>
+<figure class="desktop-reference">
+  <div class="reference-stage" role="img" aria-label="Концепция рабочего места. На мониторе профиль поверхности и сигнал, рядом показано модельное перемещение 1,24 микрометра.">
+    <div class="reference-artboard" aria-hidden="true">
+      <div class="reference-photo"></div>
+      <div class="reference-monitor">
+        <aside class="reference-toolbar">
+          <div class="brand">
+            <img class="brand-symbol" src="assets/brand/diamid-prism-header.png" width="180" height="124" alt="">
+            <span class="brand-wordmark">ДИАМИД<small>ТЕХНОЛОДЖИ</small></span>
+          </div>
+          <ul>
+            <li><span>∿</span>Измерение</li>
+            <li><span>▱</span>Данные</li>
+            <li><span>▥</span>Анализ</li>
+            <li><span>▤</span>Отчёт</li>
+            <li><span>⚙</span>Настройки</li>
+          </ul>
+        </aside>
+        <div class="reference-workspace">
+          <div class="reference-panel-heading">
+            <strong>Профиль поверхности</strong>
+            <span class="reference-instruments">▷ □ ⊹ ☰</span>
+          </div>
+          <div class="reference-profile-grid">
+            <div class="reference-profile"><canvas data-chart="reference-surface" width="680" height="360"></canvas></div>
+            <dl class="reference-readings">
+              <div><dt>Смещение</dt><dd data-displacement>1,24 мкм</dd></div>
+              <div><dt>Температура</dt><dd>20,0 °C</dd></div>
+            </dl>
+          </div>
+          <div class="reference-monitor-signal">
+            <strong>Сигнал</strong>
+            <canvas data-chart="profile-signal" width="800" height="180"></canvas>
+          </div>
+        </div>
+      </div>
+      <div class="reference-signal-window">
+        <strong>Сигнал</strong>
+        <span>A, отн. ед.</span>
+        <canvas data-chart="profile-signal-dark" width="490" height="172"></canvas>
+      </div>
+      <div class="reference-result-window">
+        <strong>Результат измерения</strong>
+        <p><span data-displacement-value>1,24</span> <span>мкм</span></p>
+      </div>
+    </div>
+  </div>
+  <figcaption>Концепция интерфейса · модельные данные</figcaption>
+</figure>
 </section>
+<nav class="reference-directions" aria-label="Направления разработки">
+  <a href="software.html">Разработка ПО</a>
+  <a href="etalons.html">Эталонные комплексы</a>
+  <a href="modernization.html">Модернизация</a>
+</nav>
 <nav aria-labelledby="directions-title" class="light-directions wrap"><h2 class="sr-only" id="directions-title">Направления разработки</h2><a class="light-direction" href="software.html"><span aria-hidden="true" class="path-icon path-icon-software"></span><span class="direction-copy"><strong>Разработка ПО</strong><small>Управление приборами, расчёты и протоколы.</small></span><span aria-hidden="true" class="path-arrow">↗</span></a><a class="light-direction" href="engineering.html"><span aria-hidden="true" class="path-icon path-icon-optics"></span><span class="direction-copy"><strong>Приборы и измерения</strong><small>Интеграция высокоточных средств измерений с ПО.</small></span><span aria-hidden="true" class="path-arrow">↗</span></a><a class="light-direction" href="etalons.html"><span aria-hidden="true" class="path-icon path-icon-etalon"></span><span class="direction-copy"><strong>ПО для эталонов</strong><small>Измерительные циклы и проверка расчётов.</small></span><span aria-hidden="true" class="path-arrow">↗</span></a><a class="light-direction" href="modernization.html"><span aria-hidden="true" class="path-icon path-icon-upgrade"></span><span class="direction-copy"><strong>Модернизация ПО</strong><small>Обновление программ и перенос архивов.</small></span><span aria-hidden="true" class="path-arrow">↗</span></a></nav>
 <section aria-labelledby="home-session-title" class="section home-session">
 <div class="wrap light-split">
