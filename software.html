@@ -6,8 +6,8 @@
   <meta name="color-scheme" content="light">
   <meta name="description" content="Измерительные алгоритмы, управление оборудованием, обработка сигнала, архивы и протоколы.">
   <title>Разработка ПО — Диамид Технолоджи</title>
-  <link rel="stylesheet" href="assets/site.css?v=4">
-  <script src="assets/site.js?v=3" defer></script>
+  <link rel="stylesheet" href="assets/site.css?v=5">
+  <script src="assets/site.js?v=5" defer></script>
 </head>
 <body id="top">
   <a class="skip button" href="#content">Перейти к содержанию</a>
@@ -58,44 +58,84 @@
     </div>
   </header>
   <main id="content" tabindex="-1">
-<section aria-labelledby="software-title" class="section page-block" id="software">
-<div class="wrap">
+    <section class="page-block software-page" id="software" aria-labelledby="software-title">
+      <div class="software-opening">
+        <div class="wrap software-hero">
+          <header class="software-intro">
+            <h1 id="software-title">Измерительное ПО</h1>
+            <p class="lead">Разрабатываем программы для высокоточных средств измерений и аналитических приборов. Учитываем методику, конфигурацию установки и задачи оператора.</p>
+            <div class="actions">
+              <a class="button" href="#flow-title">Как работает ПО <span aria-hidden="true">↓</span></a>
+              <a class="button secondary" href="contacts.html">Обсудить разработку <span aria-hidden="true">↗</span></a>
+            </div>
+          </header>
+          <img class="software-workstation" src="assets/operator-workstation-cutout.webp" width="1671" height="941" fetchpriority="high" alt="Измерительный модуль, подключённый к рабочему месту оператора с графиком сигнала на экране">
+        </div>
+      </div>
 
-    <header class="section-heading centered">
-      <h1 id="software-title">Управление измерением и расчёт</h1>
-      <p class="lead">Создаём ПО под методику, конфигурацию установки и задачи оператора.</p>
-    </header>
-    <div class="service-grid software-services">
-      <article><span class="path-icon path-icon-optics" aria-hidden="true"></span><h2>Управление установкой</h2><p>Подключение датчиков, камер, контроллеров и приводов.</p></article>
-      <article><span class="path-icon path-icon-software" aria-hidden="true"></span><h2>Расчёты по методике</h2><p>Обработка сигналов, расчёт величин, поправок и неопределённости.</p></article>
-      <article><span class="path-icon path-icon-upgrade" aria-hidden="true"></span><h2>Архив и журнал</h2><p>Хранение исходных данных, параметров сеанса и версии ПО.</p></article>
-      <article><span class="path-icon path-icon-etalon" aria-hidden="true"></span><h2>Протоколы и обмен</h2><p>Графики, протоколы по заданной форме и экспорт измерений.</p></article>
-      <article><span class="path-icon path-icon-software" aria-hidden="true"></span><h2>Инженерные приложения</h2><p>Импорт архивов, пакетная обработка и работа через веб-интерфейс.</p></article>
-    </div>
-    <figure class="blueprint software-flow" aria-labelledby="flow-title">
-  <header class="blueprint-heading">
-    <div><p class="code">Функциональная схема</p><h2 id="flow-title">Как данные проходят через программу</h2></div>
-  </header>
-  <ol class="flow-steps">
-    <li><span>Измерительная установка</span><p>Датчики и управляющие команды</p></li>
-    <li><span>Сбор данных</span><p>Регистрация сигнала и условий сеанса</p></li>
-    <li><span>Расчёт</span><p>Обработка по согласованной методике</p></li>
-    <li><span>Результат</span><p>График, протокол и архив измерений</p></li>
-  </ol>
-</figure>
-    <div class="actions section-actions centered"><a class="button" href="contacts.html">Обсудить разработку <span aria-hidden="true">↗</span></a><a class="button secondary" href="etalons.html">ПО для эталонов</a></div>
+      <div class="wrap software-content">
+        <div class="blueprint software-flow">
+          <header class="blueprint-heading">
+            <h2 id="flow-title">От сигнала до протокола</h2>
+            <a class="software-reference" href="etalons.html">ПО для эталонов <span aria-hidden="true">↗</span></a>
+          </header>
+          <ol class="flow-steps" aria-labelledby="flow-title" role="list">
+            <li>
+              <span class="flow-number" aria-hidden="true">01</span>
+              <h3>Управление установкой</h3>
+              <p>Подключаем датчики, камеры, контроллеры и приводы. Регистрируем сигнал и условия измерения.</p>
+            </li>
+            <li>
+              <span class="flow-number" aria-hidden="true">02</span>
+              <h3>Расчёты по методике</h3>
+              <p>Обрабатываем сигнал, рассчитываем измеряемые величины, поправки и неопределённость.</p>
+            </li>
+            <li>
+              <span class="flow-number" aria-hidden="true">03</span>
+              <h3>Архив и журнал</h3>
+              <p>Сохраняем исходные данные, параметры сеанса и версию ПО для повторной проверки.</p>
+            </li>
+            <li>
+              <span class="flow-number" aria-hidden="true">04</span>
+              <h3>Протоколы и обмен</h3>
+              <p>Строим графики, формируем протокол по заданной форме и выгружаем результаты.</p>
+            </li>
+          </ol>
+        </div>
 
-</div>
-</section>
+        <aside class="software-tools" aria-labelledby="software-tools-title">
+          <span class="path-icon path-icon-software" aria-hidden="true"></span>
+          <div>
+            <h2 id="software-tools-title">Инженерные приложения</h2>
+            <p>Разрабатываем отдельные инструменты для импорта архивов, пакетной обработки измерений и работы с результатами через веб-интерфейс.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
   </main>
   <footer>
     <div class="wrap">
-      <nav class="footer-nav" aria-label="Разделы сайта">
-        <a href="software.html">Разработка ПО</a>
-        <a href="application.html">Применение</a>
-        <a href="docs.html">Документы</a>
-        <a href="contacts.html">Контакты</a>
-      </nav>
+      <div class="footer-layout">
+        <div class="footer-company">
+          <a href="index.html">Диамид Технолоджи</a>
+          <p>ПО для высокоточных средств измерений и аналитических приборов.</p>
+          <a class="button small" href="contacts.html">Обсудить задачу <span aria-hidden="true">↗</span></a>
+        </div>
+        <nav class="footer-group" aria-label="Разработка">
+          <p>Разработка</p>
+          <a href="software.html">Разработка ПО</a>
+          <a href="engineering.html">Приборы и ПО</a>
+          <a href="etalons.html">ПО для эталонов</a>
+          <a href="modernization.html">Модернизация ПО</a>
+        </nav>
+        <nav class="footer-group" aria-label="Информация о компании">
+          <p>Информация</p>
+          <a href="application.html">Применение</a>
+          <a href="docs.html">Документы</a>
+          <a href="about.html">О компании</a>
+          <a href="contacts.html">Контакты</a>
+        </nav>
+      </div>
       <div class="footer-meta"><span>© 2026 ООО «Диамид Технолоджи»</span><a href="#top">Наверх ↑</a></div>
     </div>
   </footer>

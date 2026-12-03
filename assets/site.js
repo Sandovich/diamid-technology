@@ -28,31 +28,6 @@ document.addEventListener('click', event => {
   if (mobileMenu.open && !mobileMenu.contains(event.target)) mobileMenu.open = false;
 });
 
-const trace = document.querySelector('.hero-trace canvas');
-if (trace) {
-  const drawTrace = () => {
-    const { width, height } = trace.getBoundingClientRect();
-    if (!width || !height) return;
-    const ratio = window.devicePixelRatio || 1;
-    trace.width = Math.round(width * ratio);
-    trace.height = Math.round(height * ratio);
-    const context = trace.getContext('2d');
-    context.scale(ratio, ratio);
-    context.beginPath();
-    for (let step = 0; step <= 150; step++) {
-      const time = step / 150;
-      const envelope = Math.exp(-((time - .53) ** 2) / .037);
-      const signal = .51 + (.036 + .35 * envelope) * Math.sin(time * 61) + .033 * Math.sin(time * 129);
-      context.lineTo(step * width / 150, Math.min(height - 2, Math.max(2, height * (1 - signal))));
-    }
-    context.lineWidth = 1.6;
-    context.strokeStyle = '#0cabf0';
-    context.stroke();
-  };
-  new ResizeObserver(drawTrace).observe(trace);
-  drawTrace();
-}
-
 if (document.querySelector('.chart')) {
   const chart = document.querySelector('.chart');
     const buttons = [...document.querySelectorAll('[data-mode]')];
