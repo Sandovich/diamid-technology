@@ -25,6 +25,21 @@ const positionSeries = [
   { samples: filteredPosition, color: '#007795', width: 2 }
 ];
 
+// Both display formats read the same archived sample. Compare integer hundredths
+// of a micrometre so that their difference in nanometres is exact.
+const versionReadings = positionSamples.map(([time, value]) => {
+  const archived = Number(value.toFixed(8));
+  const oldHundredths = Math.round(archived * 10) * 10;
+  const newHundredths = Math.round(archived * 100);
+  return {time, old: oldHundredths / 100, current: newHundredths / 100,
+    difference: (newHundredths - oldHundredths) * 10};
+});
+const versionCurves = [
+  { samples: versionReadings.map(r => [r.time, r.old]), color: '#5133be', width: 2, dash: [5, 3] },
+  { samples: versionReadings.map(r => [r.time, r.current]), color: '#007795', width: 1.6 }
+];
+const versionDifference = [{samples: versionReadings.map(r => [r.time, r.difference]), color: '#5133be', width: 1.3}];
+
 const offsetByReference = [.01, -.02, .03, .02, -.01];
 const referenceSamples = offsetByReference.flatMap((offset, index) =>
   Array.from({ length: 2 * acquisitionRate }, (_, sampleIndex) => {
@@ -66,6 +81,8 @@ function paintMeasurement(canvas) {
   if (!context) return;
   context.scale(ratio, ratio);
   const font = getComputedStyle(canvas).fontFamily;
+  const cursor = canvas.closest('[data-study]')?.querySelector('input[type="range"]');
+  const selected = cursor ? Number(cursor.value) : null;
   switch (canvas.dataset.chart) {
     case 'surface':
       paintSurface(context, width, height);
@@ -93,12 +110,20 @@ function paintMeasurement(canvas) {
         { samples: referencePoints.map(({ reference, deviation }) => [reference, deviation]), color: '#007795', points: true }
       ]);
       break;
+    case 'version-pair':
+      paintPlot(context, width, height, font, {...positionAxis, windows: []}, versionCurves, false, selected);
+      break;
+    case 'version-difference':
+      paintPlot(context, width, height, font, {
+        x: [0, 10], y: [-60, 60], xTicks: positionAxis.xTicks, yTicks: [-50, 0, 50]
+      }, versionDifference, false, selected);
+      break;
     default:
-      paintPlot(context, width, height, font, positionAxis, positionSeries, canvas.dataset.chart === 'compact-position');
+      paintPlot(context, width, height, font, positionAxis, positionSeries, canvas.dataset.chart === 'compact-position', selected);
   }
 }
 
-function paintPlot(context, width, height, font, axis, series, compact = false) {
+function paintPlot(context, width, height, font, axis, series, compact = false, selected = null) {
   const left = compact ? 7 : axis.xLabel ? 32 : 43;
   const right = width - (compact ? 7 : 13);
   const top = 7;
@@ -156,6 +181,25 @@ function paintPlot(context, width, height, font, axis, series, compact = false) 
     context.stroke();
   }
   context.setLineDash([]);
+  if (selected !== null) {
+    const px = x(series[0].samples[selected][0]);
+    context.strokeStyle = '#514b65';
+    context.lineWidth = 1;
+    context.setLineDash([2, 4]);
+    context.beginPath();
+    context.moveTo(px, top);
+    context.lineTo(px, bottom);
+    context.stroke();
+    context.setLineDash([]);
+    for (const line of series) {
+      context.beginPath();
+      context.arc(px, y(line.samples[selected][1]), 3.4, 0, 2 * Math.PI);
+      context.fillStyle = line.color;
+      context.fill();
+      context.strokeStyle = '#ffffff';
+      context.stroke();
+    }
+  }
 }
 
 function paintSurface(context, width, height) {

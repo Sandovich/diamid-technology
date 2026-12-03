@@ -9,9 +9,11 @@
   <link rel="stylesheet" href="assets/site.css?v=7">
   <link rel="stylesheet" href="assets/light.css?v=2">
   <script src="assets/site.js?v=9" defer></script>
-  <script src="assets/measurement.js?v=4" defer></script>
+  <script src="assets/measurement.js?v=5" defer></script>
+  <script src="assets/study-reader.js" defer></script>
   <script src="assets/screens.js?v=3" defer></script>
 <link rel="stylesheet" href="assets/customer.css?v=1">
+<link rel="stylesheet" href="assets/measurement-study.css">
 <script defer src="assets/hairline-kernel.js"></script>
 <script defer src="assets/interactive-figure.js"></script>
 <script defer src="assets/measurement-chain.js"></script>
@@ -76,8 +78,8 @@
 <a class="button secondary" href="contacts.html">Обсудить разработку <span aria-hidden="true">↗</span></a>
 </div>
 </header>
-<figure class="software-workstation light-preview">
-  <div class="measurement-demo session-card">
+<figure class="software-workstation light-preview" id="displacement-session">
+  <div class="measurement-demo session-card" data-study="position">
     <header class="demo-header"><strong>Сеанс измерения перемещения</strong><span class="session-label">Модельные данные</span></header>
     <dl class="session-settings">
       <div><dt>Интервал регистрации</dt><dd>0–10 с</dd></div>
@@ -96,7 +98,11 @@
         <div><dt>Температура среды</dt><dd>20,0 °C</dd></div>
       </dl>
     </div>
-    <p class="demo-note">Перемещение равно разности средних исходных отсчётов на интервалах [8; 10) с и [0; 2) с. Оба интервала выделены фоном. Температура задана постоянной.</p>
+    <div class="study-reader" hidden><label><span>Посмотреть отсчёт в момент <b data-time>4,00 с</b></span><input type="range" min="0" max="200" value="80" step="1"></label><output data-values></output></div>
+    <div class="session-explanation"><h3>От показания к перемещению</h3>
+      <p>Датчик записывает положение площадки каждые 0,05 с. Сначала площадка покоится, со второй по шестую секунду перемещается, затем удерживает новое положение. Запись включает обе крайние точки и содержит 201 отсчёт.</p>
+      <details><summary>Как выбраны интервалы и рассчитан результат</summary><p>Фоном выделены окна от 0 до 2 с и от 8 до 10 с. Левая граница каждого включена, правая исключена. В каждом окне 40 исходных отсчётов. Их средние равны 0,00 и 1,24 мкм соответственно.</p><p class="result-equation">Δx = 1,24 − 0,00 = <strong>1,24 мкм</strong></p><p>Синяя линия показывает скользящее среднее по пяти отсчётам, у краёв записи окно короче. Перемещение рассчитано по фиолетовому исходному ряду. Температура 20,0 °C задана как условие примера, температурная поправка в расчёт не входит.</p></details>
+    </div>
   </div>
   <button class="button secondary small preview-trigger" data-preview="Сеанс измерения перемещения" hidden type="button">Увеличить экран <span aria-hidden="true">↗</span></button>
 </figure>
@@ -148,13 +154,18 @@
     <div><dt>Проверка обновлений</dt><dd>Повторяем контрольные расчёты после изменения алгоритма, драйвера или формата данных. Сопоставляем расхождения с критериями, согласованными для конкретной задачи.</dd></div>
   </dl>
 </section>
-<aside aria-labelledby="software-tools-title" class="software-tools">
-<span aria-hidden="true" class="path-icon path-icon-software"></span>
-<div>
+<section aria-labelledby="software-tools-title" class="engineering-apps" id="engineering-apps">
+<header>
 <h2 id="software-tools-title">Инженерные приложения</h2>
-<p>Разрабатываем отдельные инструменты для импорта архивов, пакетной обработки измерений и работы с результатами через веб-интерфейс.</p>
+<p>У лаборатории могут оставаться годы записей от разных версий одного прибора. Разрабатываем инструменты, с которыми инженер может прочитать старый сеанс, пересчитать серию по выбранной методике и показать коллеге, откуда взялся результат.</p>
+</header>
+<div class="app-work">
+  <article><h3>Импорт архива</h3><p>По описанию формата и образцам файлов сопоставляем каналы, единицы, метки времени и параметры прибора. Отдельно обрабатываем неполные записи и неизвестные версии формата.</p><p><strong>Что получает инженер</strong>Реестр принятых сеансов со ссылкой на исходный файл и журнал записей, которые требуют проверки.</p></article>
+  <article><h3>Пакетный пересчёт</h3><p>Инженер выбирает серию сеансов, версию алгоритма и параметры обработки. Программа применяет к записям одинаковые правила отбора, поправок и округления. Для пропущенного сеанса сохраняет причину.</p><p><strong>Что получает инженер</strong>Сводную таблицу по серии. Каждая строка связана с исходными отсчётами и настройками конкретного расчёта.</p></article>
+  <article><h3>Просмотр результатов</h3><p>В веб-интерфейсе специалист находит сеанс по дате, прибору или образцу, совмещает кривые в одинаковых единицах и переходит от итогового значения к первичной записи.</p><p><strong>Что получает инженер</strong>График, выгрузку значений и протокол по согласованной форме. Права на просмотр и экспорт определяются для ролей лаборатории.</p></article>
 </div>
-</aside>
+<div class="app-input"><strong>С чего начать</strong><p>Для оценки нужны образец штатного файла, пример записи с пропусками, описание каналов и ожидаемый результат обработки хотя бы одного сеанса.</p><a class="text-action" href="assets/docs/brief-measurement-project.pdf">Открыть опросный лист ↗</a></div>
+</section>
 </div>
 </section>
 </main>

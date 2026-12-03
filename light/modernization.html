@@ -10,6 +10,12 @@
   <link rel="stylesheet" href="assets/light.css?v=2">
   <script src="assets/site.js?v=9" defer></script>
 <link rel="stylesheet" href="assets/customer.css?v=1">
+<link rel="stylesheet" href="assets/measurement-study.css">
+<script defer src="assets/hairline-kernel.js"></script>
+<script defer src="assets/interactive-figure.js"></script>
+<script defer src="assets/version-bench.js"></script>
+<script defer src="assets/measurement.js?v=5"></script>
+<script defer src="assets/study-reader.js"></script>
 </head>
 <body id="top">
   <a class="skip button" href="#content">Перейти к содержанию</a>
@@ -69,14 +75,42 @@
 </div>
 <div class="split modernization-grid">
 <figure class="light-scene migration-scene"><img alt="Условные слои программы и перенос данных" decoding="async" height="992" loading="lazy" sizes="(max-width: 760px) calc(100vw - 40px), 560px" src="assets/modernization-layers-light.webp" srcset="assets/modernization-layers-light-800.webp 800w, assets/modernization-layers-light.webp 1585w" width="1585"/><figcaption class="caption">Концептуальная иллюстрация</figcaption></figure>
-<div class="modern-scope"><h2>Что обновляем</h2>
+<div class="modern-scope" id="upgrade-scope"><h2>Что обновляем</h2>
+<div class="scope-links"><a href="#version-scheme">Схема обработки ↓</a><a href="#version-comparison">Сравнение на графиках ↓</a></div>
 <dl class="modern-points">
-<div><dt>Программа</dt><dd>Перенос на согласованную платформу, обновление интерфейса оператора и расчётных модулей.</dd></div>
-<div><dt>Оборудование</dt><dd>Интеграция новых датчиков и контроллеров, адаптация драйверов и протоколов обмена.</dd></div>
-<div><dt>Архив</dt><dd>Импорт прежних сессий при наличии описаний форматов или исходных данных.</dd></div>
-<div><dt>Проверка</dt><dd>Сравнение результатов старой и новой программы на согласованном наборе измерений.</dd></div>
+<div><dt>Программа</dt><dd>Переносим измерительный сценарий на согласованную платформу. Восстанавливаем порядок применения коэффициентов, поправок и округления по методике и контрольным примерам.</dd></div>
+<div><dt>Оборудование</dt><dd>Согласуем команды запуска, частоту опроса и единицы каналов. Проверяем драйвер на штатном цикле, при потере связи и после повторного подключения.</dd></div>
+<div><dt>Архив</dt><dd>Сопоставляем поля старого и нового форматов. Сверяем число сеансов, временные метки, единицы и исходные значения. Фиксируем пропуски в журнале импорта.</dd></div>
+<div><dt>Проверка</dt><dd>Подаём одну контрольную запись в обе версии. Сравниваем значения по меткам времени, промежуточные расчёты и итоговый протокол.</dd></div>
 </dl></div>
-</div><section aria-labelledby="migration-title" class="migration-flow">
+</div>
+<section class="instrument-study" id="version-scheme" data-figure="version-bench" aria-labelledby="version-scheme-title">
+  <div class="instrument-stage" hidden role="img"></div>
+  <div><h2 id="version-scheme-title">Одна запись для двух версий ПО</h2>
+    <p>Если повторить опыт на приборе, шум и условия измерения могут измениться. Поэтому при проверке программы берём сохранённые отсчёты и передаём обеим версиям один и тот же файл.</p>
+    <div class="part-switch" role="group" aria-label="Ветви контрольной обработки"><button hidden type="button" data-part>Исходная запись</button><button hidden type="button" data-part>Прежняя версия</button><button hidden type="button" data-part>Новая версия</button></div>
+    <div class="part-notes"><p data-part-note><strong>Вход.</strong> Сохраняем время каждого отсчёта, значение в микрометрах и единицы канала. Ниже обе ветви читают 201 строку одной модельной записи.</p>
+    <p data-part-note><strong>Прежняя версия.</strong> В этом примере она выводит положение с шагом 0,1 мкм. Сохраняем её значения по каждой метке времени как базу сравнения.</p>
+    <p data-part-note><strong>Новая версия.</strong> Та же запись выводится с шагом 0,01 мкм. Вычитаем прежнее значение из нового и смотрим знак и величину расхождения.</p></div>
+  </div>
+</section>
+<section class="version-comparison" id="version-comparison" aria-labelledby="comparison-heading">
+  <header class="study-heading"><p class="label code">Контроль переноса · модельный пример</p><h2 id="comparison-heading">Где расходятся результаты</h2>
+  <p>Здесь меняется только округление при выводе. Верхний график накладывает показания двух версий. Нижний увеличивает масштаб разности, чтобы были видны десятки нанометров.</p></header>
+  <div class="comparison-panel" data-study="versions">
+    <figure><figcaption><strong>Положение площадки</strong><span>мкм</span></figcaption>
+      <ul class="plot-legend"><li class="line-raw">Прежняя · шаг 0,1 мкм</li><li class="line-filtered">Новая · шаг 0,01 мкм</li></ul>
+      <canvas class="demo-chart" data-chart="version-pair" role="img" aria-label="Две кривые положения от 0 до 10 секунд почти совпадают. В момент 4 секунды значения составляют 0,60 и 0,62 микрометра."></canvas>
+    </figure>
+    <figure><figcaption><strong>Разность показаний</strong><span>нм</span></figcaption>
+      <p class="axis-description">Новая версия минус прежняя. Выше нуля новая версия показывает больше.</p>
+      <canvas class="demo-chart" data-chart="version-difference" role="img" aria-label="Разность между версиями колеблется около нуля. В момент 4 секунды она равна плюс 20 нанометрам."></canvas><p class="demo-axis demo-axis-end">Время от начала записи, с</p>
+    </figure>
+    <div class="study-reader" hidden><label><span>Сравнить в момент <b data-time>4,00 с</b></span><input type="range" min="0" max="200" value="80" step="1"></label><output data-values></output></div>
+  </div>
+  <div class="study-verdict"><h3>Как интерпретировать разность</h3><div><p>На 4,00 с из одного исходного положения 0,62 мкм получаются 0,60 и 0,62 мкм. Разность составляет +0,02 мкм, или +20 нм. Это следствие формата вывода. Оно ничего не говорит об изменении точности датчика.</p><p>При приёмке сравниваем значения до округления, затем проверяем представление в протоколе. Допустимое расхождение согласуем отдельно для каждой величины и этапа расчёта.</p><a class="text-action" href="assets/docs/position-series.csv" download>Скачать исходные отсчёты · CSV ↓</a></div></div>
+</section>
+<section aria-labelledby="migration-title" class="migration-flow">
 <h2 id="migration-title">Как переносим программу и данные</h2>
 <ol class="light-step-grid"><li><span>01</span><strong>Исходная программа и данные</strong></li>
 <li><span>02</span><strong>Согласование форматов и расчётов</strong></li>

@@ -10,8 +10,10 @@
   <link rel="stylesheet" href="assets/light.css?v=2">
   <link rel="stylesheet" href="assets/desktop-hero.css?v=1">
   <script src="assets/site.js?v=9" defer></script>
-  <script src="assets/measurement.js?v=4" defer></script>
+  <script src="assets/measurement.js?v=5" defer></script>
+  <script src="assets/study-reader.js" defer></script>
 <link rel="stylesheet" href="assets/customer.css?v=1">
+<link rel="stylesheet" href="assets/measurement-study.css">
 </head>
 <body id="top" class="home-page">
   <a class="skip button" href="#content">Перейти к содержанию</a>
@@ -87,8 +89,13 @@
 <p class="demo-note">Модельные данные</p>
 </div></div>
 </div>
-<div class="hero-window signal-window"><div><strong>Канал перемещения</strong><span class="session-label">мкм</span></div><canvas aria-label="Модельный ряд положения площадки за 10 секунд" class="demo-chart" data-chart="compact-position" height="280" role="img" width="640"></canvas></div>
-<div class="hero-window result-window"><div><strong>Параметры сеанса</strong></div><dl class="demo-stats"><div><dt>Перемещение Δx</dt><dd data-displacement>1,24 мкм</dd></div><div><dt>Температура среды</dt><dd>20,0 °C</dd></div></dl></div>
+</div>
+<div class="hero-reading" id="channel-reading">
+  <div><h2>Что регистрирует датчик</h2><p>Датчик отслеживает положение подвижной площадки относительно начального нуля. На графике видны исходное положение, движение и остановка.</p>
+  <p class="demo-axis">Положение, мкм</p><canvas aria-label="Положение площадки во времени. Она движется со второй по шестую секунду, затем удерживает новое положение." class="demo-chart" data-chart="position" height="180" role="img" width="520"></canvas>
+  <p class="demo-axis demo-axis-end">Время, с</p><ul class="plot-legend"><li class="line-raw">Показания датчика</li><li class="line-filtered">Сглаженный ряд</li></ul></div>
+  <div><h2>Что означает результат</h2><strong class="reading-value" data-displacement>1,24 мкм</strong><p>На столько конечное среднее положение площадки выше начального. Усреднение на двух неподвижных участках уменьшает влияние колебаний отдельных отсчётов.</p>
+  <p class="reading-condition"><strong>Условия записи</strong> В модели температура постоянна и равна 20,0 °C. Она сохраняется с сеансом как условие измерения.</p><a class="text-action" href="#session-analysis">Разобрать график и расчёт ↓</a></div>
 </div>
 <figcaption class="caption">Концепция интерфейса · модельные данные</figcaption>
 </figure>
@@ -139,7 +146,7 @@
       </div>
     </div>
   </div>
-  <figcaption>Концепция интерфейса · модельные данные</figcaption>
+  <figcaption>Модельные данные · <a href="#session-analysis">Как прочитать результат ↓</a></figcaption>
 </figure>
 </section>
 <nav class="reference-directions" aria-label="Направления разработки">
@@ -148,15 +155,17 @@
   <a href="modernization.html">Модернизация</a>
 </nav>
 <nav aria-labelledby="directions-title" class="light-directions wrap"><h2 class="sr-only" id="directions-title">Направления разработки</h2><a class="light-direction" href="software.html"><span aria-hidden="true" class="path-icon path-icon-software"></span><span class="direction-copy"><strong>Разработка ПО</strong><small>Управление приборами, расчёты и протоколы.</small></span><span aria-hidden="true" class="path-arrow">↗</span></a><a class="light-direction" href="engineering.html"><span aria-hidden="true" class="path-icon path-icon-optics"></span><span class="direction-copy"><strong>Приборы и измерения</strong><small>Интеграция высокоточных средств измерений с ПО.</small></span><span aria-hidden="true" class="path-arrow">↗</span></a><a class="light-direction" href="etalons.html"><span aria-hidden="true" class="path-icon path-icon-etalon"></span><span class="direction-copy"><strong>ПО для эталонов</strong><small>Измерительные циклы и проверка расчётов.</small></span><span aria-hidden="true" class="path-arrow">↗</span></a><a class="light-direction" href="modernization.html"><span aria-hidden="true" class="path-icon path-icon-upgrade"></span><span class="direction-copy"><strong>Модернизация ПО</strong><small>Обновление программ и перенос архивов.</small></span><span aria-hidden="true" class="path-arrow">↗</span></a></nav>
-<section aria-labelledby="home-session-title" class="section home-session">
+<section aria-labelledby="home-session-title" id="session-analysis" class="section home-session">
 <div class="wrap light-split">
-<div><p class="code label">Измерительное ПО</p><h2 id="home-session-title">От сигнала прибора <br/>к результату</h2>
-<p class="lead">Оператор видит исходные отсчёты канала перемещения, обработанный ряд и условия регистрации. Результат связан с выбранными интервалами расчёта и сохраняется вместе с первичными данными.</p>
-<a class="button secondary" href="software.html">Возможности ПО <span aria-hidden="true">↗</span></a></div>
-<div class="measurement-demo">
+<div><p class="code label">Измерительное ПО</p><h2 id="home-session-title">Как получено перемещение 1,24 мкм</h2>
+<p class="lead">Представьте площадку, которую привод переместил и остановил. Нужно определить, насколько изменилось её положение. Для этого программа сравнивает два участка записи, на которых площадка покоится.</p>
+<dl class="cycle-steps"><div><dt>0–2 с</dt><dd><strong>Начальный уровень.</strong> Датчик регистрирует небольшие колебания около нуля. Среднее по первым 40 отсчётам равно 0,00 мкм.</dd></div><div><dt>2–6 с</dt><dd><strong>Движение.</strong> Положение растёт. Эти отсчёты показывают ход площадки и исключены из расчёта двух уровней.</dd></div><div><dt>6–10 с</dt><dd><strong>Удержание.</strong> Для конечного уровня взяты последние две секунды, от 8 до 10 с без правой границы. Среднее по 40 отсчётам равно 1,24 мкм.</dd></div></dl>
+<a class="text-action" href="software.html#model-protocol">Проверить расчёт по CSV и протоколу ↗</a></div>
+<div class="measurement-demo" data-study="position">
 <header class="demo-header"><strong>Сеанс измерения перемещения</strong><span class="session-label">Модельные данные</span></header>
 <div class="demo-body"><div class="demo-graph"><p class="demo-axis">Положение относительно нуля, мкм</p><canvas aria-label="Исходные и сглаженные отсчёты положения площадки за 10 секунд" class="demo-chart" data-chart="position" height="280" role="img" width="640"></canvas><p class="demo-axis demo-axis-end">Время, с</p><ul class="plot-legend" aria-label="Легенда графика"><li class="line-raw">Исходные отсчёты</li><li class="line-filtered">Сглаженный ряд</li></ul></div><dl class="demo-stats"><div><dt>Перемещение Δx</dt><dd data-displacement>1,24 мкм</dd></div><div><dt>Температура среды</dt><dd>20,0 °C</dd></div></dl></div>
-<p class="demo-note">Регистрация 10 с с частотой 20 Гц. Перемещение рассчитано по разности средних на начальном и конечном участках.</p>
+<div class="study-reader" hidden><label><span>Посмотреть отсчёт в момент <b data-time>4,00 с</b></span><input type="range" min="0" max="200" value="80" step="1"></label><output data-values></output></div>
+<div class="session-explanation"><h3>Как читать график</h3><p>Фиолетовый пунктир показывает показания датчика каждые 0,05 с. Синяя линия усредняет до пяти соседних отсчётов и помогает увидеть движение на фоне колебаний.</p><p>Светлым фоном выделены два интервала расчёта. Из среднего по конечному интервалу вычитается среднее по начальному. В расчёт входят исходные показания.</p><p class="result-equation">Δx = 1,24 − 0,00 = <strong>1,24 мкм</strong></p><p>20,0 °C — заданная температура среды. В этом примере температурную поправку не вводили.</p></div>
 </div>
 </div>
 </section>
