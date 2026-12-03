@@ -7,8 +7,9 @@
   <meta name="description" content="Автоматизация измерительного цикла по методике эталона и сопоставление результатов с контрольными измерениями.">
   <title>ПО для эталонных комплексов — Диамид Технолоджи</title>
   <link rel="stylesheet" href="assets/site.css?v=7">
-  <link rel="stylesheet" href="assets/light.css?v=1">
-  <script src="assets/site.js?v=7" defer></script>
+  <link rel="stylesheet" href="assets/light.css?v=2">
+  <script src="assets/site.js?v=8" defer></script>
+  <script src="assets/measurement.js?v=2" defer></script>
 </head>
 <body id="top">
   <a class="skip button" href="#content">Перейти к содержанию</a>
@@ -17,8 +18,8 @@
       <a class="brand" href="index.html"><img class="brand-symbol" src="assets/brand/diamid-prism-header.png" width="180" height="124" alt=""><span class="brand-wordmark">ДИАМИД<small>ТЕХНОЛОДЖИ</small></span></a>
       <nav class="menu" aria-label="Основная навигация">
         <details class="nav-group is-current"><summary>ПО</summary><div class="nav-flyout">
-          <a href="software.html"><strong>Разработка ПО</strong><small>Управление измерением, расчёт и протокол.</small></a>
-          <a href="etalons.html" aria-current="page"><strong>ПО для эталонов</strong><small>Измерительный цикл по методике.</small></a>
+          <a href="software.html"><strong>Разработка ПО</strong><small>Синхронизация каналов, обработка сигнала и расчёт по методике.</small></a>
+          <a href="etalons.html" aria-current="page"><strong>ПО для эталонов</strong><small>Сравнение с опорными значениями, оценивание неопределённости и протокол.</small></a>
           <a href="modernization.html"><strong>Модернизация</strong><small>Обновление программ и перенос данных.</small></a>
         </div></details>
         <details class="nav-group"><summary>Оборудование</summary><div class="nav-flyout">
@@ -39,8 +40,8 @@
         <nav class="mobile-nav" aria-label="Основная навигация">
         <a href="index.html">Главная</a>
         <details class="nav-group is-current"><summary>ПО</summary><div class="nav-flyout">
-          <a href="software.html"><strong>Разработка ПО</strong><small>Управление измерением, расчёт и протокол.</small></a>
-          <a href="etalons.html" aria-current="page"><strong>ПО для эталонов</strong><small>Измерительный цикл по методике.</small></a>
+          <a href="software.html"><strong>Разработка ПО</strong><small>Синхронизация каналов, обработка сигнала и расчёт по методике.</small></a>
+          <a href="etalons.html" aria-current="page"><strong>ПО для эталонов</strong><small>Сравнение с опорными значениями, оценивание неопределённости и протокол.</small></a>
           <a href="modernization.html"><strong>Модернизация</strong><small>Обновление программ и перенос данных.</small></a>
         </div></details>
         <details class="nav-group"><summary>Оборудование</summary><div class="nav-flyout">
@@ -63,24 +64,39 @@
 <div class="etalon-opening"><div class="etalon-intro">
 <p class="label code">Метрологическое ПО</p>
 <h1 id="reference-title">ПО для эталонов</h1>
-<p class="lead">Программа выполняет заданную последовательность операций, фиксирует условия сеанса и формирует результаты для проверки метрологом.</p>
+<p class="lead">Разрабатываем ПО для эталонных комплексов и установок сравнения. Программа выполняет измерительный цикл по методике, связывает отсчёты с опорными значениями и готовит материалы для проверки метрологом.</p>
 </div><figure class="light-scene"><img alt="Оптическая опорная поверхность и образец" decoding="async" height="992" loading="lazy" sizes="(max-width: 760px) calc(100vw - 40px), 560px" src="assets/etalons-optics-light.webp" srcset="assets/etalons-optics-light-800.webp 800w, assets/etalons-optics-light.webp 1586w" width="1586"/><figcaption class="caption">Концептуальная иллюстрация</figcaption></figure></div>
 <figure aria-labelledby="scope-caption" class="scope-view">
-<header><strong id="scope-caption">Пример работы измерительного ПО</strong><span class="caption">Демонстрационные данные</span></header>
+<header><strong id="scope-caption">Сравнение с опорным перемещением</strong><span class="caption">Расчётный пример</span></header>
 <div class="scope-content">
 <div aria-label="Режим просмотра данных" class="modes" role="group">
-<button aria-pressed="true" data-mode="signal" type="button">Сигнал</button>
-<button aria-pressed="false" data-mode="result" type="button">Результат расчёта</button>
+<button aria-pressed="true" data-mode="signal" type="button">Отсчёты по времени</button>
+<button aria-pressed="false" data-mode="result" type="button">Отклонения</button>
 </div>
-<canvas aria-label="График условного измерительного сигнала" class="chart" role="img"></canvas>
+<p class="plot-axis-label" id="chart-series">Положение, мкм</p>
+<canvas aria-label="Модельные отсчёты положения на пяти ступенях от нуля до четырёх микрометров" class="chart" data-chart="reference-signal" role="img"></canvas>
+<p class="plot-axis-label plot-axis-end" id="chart-axis">Время, с</p>
 </div>
-<figcaption class="caption chart-caption"><strong id="chart-series">Амплитуда, усл. ед.</strong><span id="chart-axis">Время →</span></figcaption>
+<figcaption class="reference-model-caption">Опорное перемещение меняется ступенями от 0 до 4 мкм. На каждой ступени регистрируем отсчёты 2 с, а среднее вычисляем по центральной 1 с. Отклонение равно среднему положению за этот интервал минус опорное значение.</figcaption>
+<details class="reference-data" hidden>
+  <summary>Значения по точкам</summary>
+  <table>
+    <caption class="sr-only">Средние положения и отклонения в пяти точках сравнения</caption>
+    <thead><tr><th scope="col">Опорное значение, мкм</th><th scope="col">Среднее, мкм</th><th scope="col">Отклонение, мкм</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</details>
 </figure>
-<dl class="etalon-checks">
-<div><dt>Методика</dt><dd>Фиксация настроек измерения и версии ПО.</dd></div>
-<div><dt>Расчёт</dt><dd>Воспроизведение результата по сохранённым данным.</dd></div>
-<div><dt>Проверка</dt><dd>Сопоставление с контрольными измерениями.</dd></div>
-</dl>
+<section class="technical-notes etalon-method" aria-labelledby="etalon-method-title">
+  <h2 id="etalon-method-title">Измерительный цикл по методике</h2>
+  <dl>
+    <div><dt>Подготовка и условия измерения</dt><dd>Задаём точки и последовательность сравнения, интервалы стабилизации, число повторов и условия допуска к циклу. Сохраняем идентификаторы средств измерений, рабочие настройки и показания каналов контроля среды.</dd></div>
+    <div><dt>Сравнение с опорными значениями</dt><dd>Привязываем отсчёты к точке, направлению хода и номеру повтора. Рассчитываем разность между полученным и опорным значениями. Поправки, усреднение и правила обработки нестабильных отсчётов задаются методикой.</dd></div>
+    <div><dt>Оценивание неопределённости</dt><dd>По согласованной измерительной модели учитываем вклады опорного значения, повторяемости, разрешения и влияющих величин. При необходимости протокол содержит суммарную стандартную неопределённость, расширенную неопределённость и коэффициент охвата.</dd></div>
+    <div><dt>Прослеживаемость результата</dt><dd>Связываем результат с исходным рядом, версией методики и ПО, применёнными поправками и сведениями о калибровке в документированной цепи. Сохраняем данные для повторного расчёта и сравнения с контрольным набором.</dd></div>
+  </dl>
+  <p class="metrology-references">Терминология и представление результатов. <a href="https://www.bipm.org/en/committees/jc/jcgm/publications">Руководства JCGM по метрологии (VIM и GUM) ↗</a></p>
+</section>
 <div class="actions section-actions"><a class="button" href="contacts.html">Обсудить задачу <span aria-hidden="true">↗</span></a><a class="button secondary" href="software.html">Возможности ПО</a></div>
 </div></div></section>
 </main>

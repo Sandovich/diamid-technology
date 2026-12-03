@@ -7,9 +7,9 @@
   <meta name="description" content="Диамид Технолоджи, Санкт-Петербург. Разработка и модернизация ПО для аналитических приборов и измерительных установок, включая эталонные комплексы.">
   <title>Разработка ПО для измерений — Диамид Технолоджи</title>
   <link rel="stylesheet" href="assets/site.css?v=7">
-  <link rel="stylesheet" href="assets/light.css?v=1">
-  <script src="assets/site.js?v=7" defer></script>
-  <script src="assets/measurement.js?v=1" defer></script>
+  <link rel="stylesheet" href="assets/light.css?v=2">
+  <script src="assets/site.js?v=8" defer></script>
+  <script src="assets/measurement.js?v=2" defer></script>
 </head>
 <body id="top" class="home-page">
   <a class="skip button" href="#content">Перейти к содержанию</a>
@@ -18,8 +18,8 @@
       <a class="brand" href="index.html" aria-current="page"><img class="brand-symbol" src="assets/brand/diamid-prism-header.png" width="180" height="124" alt=""><span class="brand-wordmark">ДИАМИД<small>ТЕХНОЛОДЖИ</small></span></a>
       <nav class="menu" aria-label="Основная навигация">
         <details class="nav-group"><summary>ПО</summary><div class="nav-flyout">
-          <a href="software.html"><strong>Разработка ПО</strong><small>Управление измерением, расчёт и протокол.</small></a>
-          <a href="etalons.html"><strong>ПО для эталонов</strong><small>Измерительный цикл по методике.</small></a>
+          <a href="software.html"><strong>Разработка ПО</strong><small>Синхронизация каналов, обработка сигнала и расчёт по методике.</small></a>
+          <a href="etalons.html"><strong>ПО для эталонов</strong><small>Сравнение с опорными значениями, оценивание неопределённости и протокол.</small></a>
           <a href="modernization.html"><strong>Модернизация</strong><small>Обновление программ и перенос данных.</small></a>
         </div></details>
         <details class="nav-group"><summary>Оборудование</summary><div class="nav-flyout">
@@ -40,8 +40,8 @@
         <nav class="mobile-nav" aria-label="Основная навигация">
         <a href="index.html" aria-current="page">Главная</a>
         <details class="nav-group"><summary>ПО</summary><div class="nav-flyout">
-          <a href="software.html"><strong>Разработка ПО</strong><small>Управление измерением, расчёт и протокол.</small></a>
-          <a href="etalons.html"><strong>ПО для эталонов</strong><small>Измерительный цикл по методике.</small></a>
+          <a href="software.html"><strong>Разработка ПО</strong><small>Синхронизация каналов, обработка сигнала и расчёт по методике.</small></a>
+          <a href="etalons.html"><strong>ПО для эталонов</strong><small>Сравнение с опорными значениями, оценивание неопределённости и протокол.</small></a>
           <a href="modernization.html"><strong>Модернизация</strong><small>Обновление программ и перенос данных.</small></a>
         </div></details>
         <details class="nav-group"><summary>Оборудование</summary><div class="nav-flyout">
@@ -74,27 +74,27 @@
 <div class="light-frame">
 <img alt="Концептуальная рабочая станция с фронтальным монитором" fetchpriority="high" height="992" sizes="(max-width: 1280px) 100vw, 1280px" src="assets/hero-workstation-light.webp" srcset="assets/hero-workstation-light-800.webp 800w, assets/hero-workstation-light.webp 1586w" width="1586"/>
 <div aria-hidden="true" class="light-screen"><div class="measurement-demo in-monitor">
-<header class="demo-header"><strong>Профиль поверхности</strong><span class="demo-tag">ДЕМО</span></header>
-<div class="demo-body"><div class="demo-graph"><canvas aria-label="Демонстрационная поверхность с линией профиля" class="demo-chart" data-chart="surface" height="280" role="img" width="640"></canvas><div class="demo-trace"><span>Сигнал</span><canvas aria-hidden="true" class="demo-chart" data-chart="signal" height="280" width="640"></canvas></div></div><dl class="demo-stats"><div><dt>Смещение</dt><dd>1,24 мкм</dd></div><div><dt>Температура</dt><dd>20,0 °C</dd></div></dl></div>
-<p class="demo-note">Демонстрационные данные</p>
+<header class="demo-header"><strong>Профиль поверхности</strong></header>
+<div class="demo-body"><div class="demo-graph"><canvas class="demo-chart" data-chart="surface" height="280" width="640"></canvas><div class="demo-trace"><span>Канал перемещения, мкм</span><canvas class="demo-chart" data-chart="compact-position" height="280" width="640"></canvas></div></div><dl class="demo-stats"><div><dt>Перемещение Δx</dt><dd data-displacement>1,24 мкм</dd></div><div><dt>Температура среды</dt><dd>20,0 °C</dd></div></dl></div>
+<p class="demo-note">Модельные данные</p>
 </div></div>
 </div>
-<div class="hero-window signal-window"><div><strong>Сигнал</strong><span class="demo-tag">ДЕМО</span></div><canvas aria-label="Пример измерительного сигнала" class="demo-chart" data-chart="signal" height="280" role="img" width="640"></canvas></div>
-<div class="hero-window result-window"><div><strong>Результат измерения</strong><span class="demo-tag">ДЕМО</span></div><dl class="demo-stats"><div><dt>Смещение</dt><dd>1,24 мкм</dd></div><div><dt>Температура</dt><dd>20,0 °C</dd></div></dl></div>
+<div class="hero-window signal-window"><div><strong>Канал перемещения</strong><span class="session-label">мкм</span></div><canvas aria-label="Модельный ряд положения площадки за 10 секунд" class="demo-chart" data-chart="compact-position" height="280" role="img" width="640"></canvas></div>
+<div class="hero-window result-window"><div><strong>Параметры сеанса</strong></div><dl class="demo-stats"><div><dt>Перемещение Δx</dt><dd data-displacement>1,24 мкм</dd></div><div><dt>Температура среды</dt><dd>20,0 °C</dd></div></dl></div>
 </div>
-<figcaption class="caption">Концепция интерфейса · демонстрационные данные</figcaption>
+<figcaption class="caption">Концепция интерфейса · модельные данные</figcaption>
 </figure>
 </section>
 <nav aria-labelledby="directions-title" class="light-directions wrap"><h2 class="sr-only" id="directions-title">Направления разработки</h2><a class="light-direction" href="software.html"><span aria-hidden="true" class="path-icon path-icon-software"></span><span class="direction-copy"><strong>Разработка ПО</strong><small>Управление приборами, расчёты и протоколы.</small></span><span aria-hidden="true" class="path-arrow">↗</span></a><a class="light-direction" href="engineering.html"><span aria-hidden="true" class="path-icon path-icon-optics"></span><span class="direction-copy"><strong>Приборы и измерения</strong><small>Интеграция высокоточных средств измерений с ПО.</small></span><span aria-hidden="true" class="path-arrow">↗</span></a><a class="light-direction" href="etalons.html"><span aria-hidden="true" class="path-icon path-icon-etalon"></span><span class="direction-copy"><strong>ПО для эталонов</strong><small>Измерительные циклы и проверка расчётов.</small></span><span aria-hidden="true" class="path-arrow">↗</span></a><a class="light-direction" href="modernization.html"><span aria-hidden="true" class="path-icon path-icon-upgrade"></span><span class="direction-copy"><strong>Модернизация ПО</strong><small>Обновление программ и перенос архивов.</small></span><span aria-hidden="true" class="path-arrow">↗</span></a></nav>
 <section aria-labelledby="home-session-title" class="section home-session">
 <div class="wrap light-split">
 <div><p class="code label">Измерительное ПО</p><h2 id="home-session-title">От сигнала прибора <br/>к результату</h2>
-<p class="lead">Оператор видит показания датчика и условия измерения. Программа сохраняет данные сеанса и формирует протокол.</p>
+<p class="lead">Оператор видит исходные отсчёты канала перемещения, обработанный ряд и условия регистрации. Результат связан с выбранными интервалами расчёта и сохраняется вместе с первичными данными.</p>
 <a class="button secondary" href="software.html">Возможности ПО <span aria-hidden="true">↗</span></a></div>
 <div class="measurement-demo">
-<header class="demo-header"><strong>Сеанс измерения</strong><span class="demo-tag">ДЕМО</span></header>
-<div class="demo-body"><div class="demo-graph"><p class="demo-axis">Амплитуда, усл. ед.</p><canvas aria-label="График условного сигнала" class="demo-chart" data-chart="signal" height="280" role="img" width="640"></canvas><p class="demo-axis demo-axis-end">Время, с</p></div><dl class="demo-stats"><div><dt>Смещение</dt><dd>1,24 мкм</dd></div><div><dt>Температура</dt><dd>20,0 °C</dd></div></dl></div>
-<p class="demo-note">Демонстрационные данные</p>
+<header class="demo-header"><strong>Сеанс измерения перемещения</strong><span class="session-label">Модельные данные</span></header>
+<div class="demo-body"><div class="demo-graph"><p class="demo-axis">Положение относительно нуля, мкм</p><canvas aria-label="Исходные и сглаженные отсчёты положения площадки за 10 секунд" class="demo-chart" data-chart="position" height="280" role="img" width="640"></canvas><p class="demo-axis demo-axis-end">Время, с</p><ul class="plot-legend" aria-label="Легенда графика"><li class="line-raw">Исходные отсчёты</li><li class="line-filtered">Сглаженный ряд</li></ul></div><dl class="demo-stats"><div><dt>Перемещение Δx</dt><dd data-displacement>1,24 мкм</dd></div><div><dt>Температура среды</dt><dd>20,0 °C</dd></div></dl></div>
+<p class="demo-note">Регистрация 10 с с частотой 20 Гц. Перемещение рассчитано по разности средних на начальном и конечном участках.</p>
 </div>
 </div>
 </section>

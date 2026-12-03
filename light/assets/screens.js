@@ -25,7 +25,13 @@ if (previewTriggers.length && typeof HTMLDialogElement !== 'undefined' && HTMLDi
       const source = button.closest('.light-preview').querySelector('.measurement-demo, .drawing');
       trigger = button;
       title.textContent = button.dataset.preview;
-      content.replaceChildren(source.cloneNode(true));
+      const enlarged = source.cloneNode(true);
+      const panelHeader = enlarged.querySelector('.demo-header');
+      if (panelHeader) {
+        panelHeader.querySelector('strong')?.remove();
+        panelHeader.hidden = !panelHeader.childElementCount;
+      }
+      content.replaceChildren(enlarged);
       preview.showModal();
       observer = new ResizeObserver(entries => {
         for (const { target } of entries) {

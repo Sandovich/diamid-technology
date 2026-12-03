@@ -7,10 +7,10 @@
   <meta name="description" content="Измерительные алгоритмы, управление оборудованием, обработка сигнала, архивы и протоколы.">
   <title>Разработка ПО — Диамид Технолоджи</title>
   <link rel="stylesheet" href="assets/site.css?v=7">
-  <link rel="stylesheet" href="assets/light.css?v=1">
-  <script src="assets/site.js?v=7" defer></script>
-  <script src="assets/measurement.js?v=1" defer></script>
-  <script src="assets/screens.js?v=2" defer></script>
+  <link rel="stylesheet" href="assets/light.css?v=2">
+  <script src="assets/site.js?v=8" defer></script>
+  <script src="assets/measurement.js?v=2" defer></script>
+  <script src="assets/screens.js?v=3" defer></script>
 </head>
 <body id="top">
   <a class="skip button" href="#content">Перейти к содержанию</a>
@@ -19,8 +19,8 @@
       <a class="brand" href="index.html"><img class="brand-symbol" src="assets/brand/diamid-prism-header.png" width="180" height="124" alt=""><span class="brand-wordmark">ДИАМИД<small>ТЕХНОЛОДЖИ</small></span></a>
       <nav class="menu" aria-label="Основная навигация">
         <details class="nav-group is-current"><summary>ПО</summary><div class="nav-flyout">
-          <a href="software.html" aria-current="page"><strong>Разработка ПО</strong><small>Управление измерением, расчёт и протокол.</small></a>
-          <a href="etalons.html"><strong>ПО для эталонов</strong><small>Измерительный цикл по методике.</small></a>
+          <a href="software.html" aria-current="page"><strong>Разработка ПО</strong><small>Синхронизация каналов, обработка сигнала и расчёт по методике.</small></a>
+          <a href="etalons.html"><strong>ПО для эталонов</strong><small>Сравнение с опорными значениями, оценивание неопределённости и протокол.</small></a>
           <a href="modernization.html"><strong>Модернизация</strong><small>Обновление программ и перенос данных.</small></a>
         </div></details>
         <details class="nav-group"><summary>Оборудование</summary><div class="nav-flyout">
@@ -41,8 +41,8 @@
         <nav class="mobile-nav" aria-label="Основная навигация">
         <a href="index.html">Главная</a>
         <details class="nav-group is-current"><summary>ПО</summary><div class="nav-flyout">
-          <a href="software.html" aria-current="page"><strong>Разработка ПО</strong><small>Управление измерением, расчёт и протокол.</small></a>
-          <a href="etalons.html"><strong>ПО для эталонов</strong><small>Измерительный цикл по методике.</small></a>
+          <a href="software.html" aria-current="page"><strong>Разработка ПО</strong><small>Синхронизация каналов, обработка сигнала и расчёт по методике.</small></a>
+          <a href="etalons.html"><strong>ПО для эталонов</strong><small>Сравнение с опорными значениями, оценивание неопределённости и протокол.</small></a>
           <a href="modernization.html"><strong>Модернизация</strong><small>Обновление программ и перенос данных.</small></a>
         </div></details>
         <details class="nav-group"><summary>Оборудование</summary><div class="nav-flyout">
@@ -66,17 +66,36 @@
 <div class="wrap software-hero">
 <header class="software-intro">
 <h1 id="software-title">Измерительное ПО</h1>
-<p class="lead">Разрабатываем программы для высокоточных средств измерений и аналитических приборов. Учитываем методику, конфигурацию установки и задачи оператора.</p>
+<p class="lead">Разрабатываем ПО для высокоточных средств измерений и аналитических приборов. Программа управляет измерительным циклом, регистрирует первичные данные, выполняет расчёт по методике и сохраняет всё необходимое для повторной обработки.</p>
 <div class="actions">
 <a class="button" href="#flow-title">Как работает ПО <span aria-hidden="true">↓</span></a>
 <a class="button secondary" href="contacts.html">Обсудить разработку <span aria-hidden="true">↗</span></a>
 </div>
 </header>
-<figure class="software-workstation light-preview"><div class="measurement-demo">
-<header class="demo-header"><strong>Сеанс измерения</strong><span class="demo-tag">ДЕМО</span></header>
-<div class="demo-body"><div class="demo-graph"><p class="demo-axis">Амплитуда, усл. ед.</p><canvas aria-label="График условного сигнала" class="demo-chart" data-chart="signal" height="280" role="img" width="640"></canvas><p class="demo-axis demo-axis-end">Время, с</p></div><dl class="demo-stats"><div><dt>Смещение</dt><dd>1,24 мкм</dd></div><div><dt>Температура</dt><dd>20,0 °C</dd></div></dl></div>
-<p class="demo-note">Демонстрационные данные</p>
-</div><button class="button secondary small preview-trigger" data-preview="Сеанс измерения" hidden="" type="button">Увеличить экран <span aria-hidden="true">↗</span></button></figure>
+<figure class="software-workstation light-preview">
+  <div class="measurement-demo session-card">
+    <header class="demo-header"><strong>Сеанс измерения перемещения</strong><span class="session-label">Модельные данные</span></header>
+    <dl class="session-settings">
+      <div><dt>Интервал регистрации</dt><dd>0–10 с</dd></div>
+      <div><dt>Частота дискретизации</dt><dd>20 Гц</dd></div>
+      <div><dt>Длина ряда</dt><dd>201 отсчёт</dd></div>
+    </dl>
+    <div class="demo-body">
+      <div class="demo-graph">
+        <p class="demo-axis">Положение относительно нуля, мкм</p>
+        <canvas aria-label="Модельные отсчёты и сглаженный ряд. До 2 секунд площадка неподвижна, от 2 до 6 секунд перемещается, после 6 секунд удерживает положение." class="demo-chart" data-chart="position" height="280" role="img" width="640"></canvas>
+        <p class="demo-axis demo-axis-end">Время, с</p>
+        <ul class="plot-legend" aria-label="Легенда графика"><li class="line-raw">Исходные отсчёты</li><li class="line-filtered">Скользящее среднее, 5 отсчётов</li></ul>
+      </div>
+      <dl class="demo-stats">
+        <div><dt>Перемещение Δx</dt><dd data-displacement>1,24 мкм</dd></div>
+        <div><dt>Температура среды</dt><dd>20,0 °C</dd></div>
+      </dl>
+    </div>
+    <p class="demo-note">Перемещение равно разности средних исходных отсчётов на интервалах [8; 10) с и [0; 2) с. Оба интервала выделены фоном. Температура задана постоянной.</p>
+  </div>
+  <button class="button secondary small preview-trigger" data-preview="Сеанс измерения перемещения" hidden type="button">Увеличить экран <span aria-hidden="true">↗</span></button>
+</figure>
 </div>
 </div>
 <div class="wrap software-content">
@@ -88,25 +107,33 @@
 <ol aria-labelledby="flow-title" class="flow-steps" role="list">
 <li>
 <span aria-hidden="true" class="flow-number">01</span>
-<h3>Управление установкой</h3>
-<p>Подключаем датчики, камеры, контроллеры и приводы. Регистрируем сигнал и условия измерения.</p>
+<h3>Регистрация первичных данных</h3>
+<p>Настраиваем каналы датчиков, камер и контроллеров. Синхронизируем отсчёты с командами привода и событиями цикла. Вместе с сигналом сохраняем временные метки, настройки регистрации и показания каналов контроля среды.</p>
 </li>
 <li>
 <span aria-hidden="true" class="flow-number">02</span>
-<h3>Расчёты по методике</h3>
-<p>Обрабатываем сигнал, рассчитываем измеряемые величины, поправки и неопределённость.</p>
+<h3>Обработка и измерительная модель</h3>
+<p>Переводим отсчёты в единицы измеряемой величины по градуировочной характеристике. Реализуем фильтрацию, отбор интервалов и поправки в порядке, заданном методикой. Если методика предусматривает оценивание неопределённости, включаем его в расчёт.</p>
 </li>
 <li>
 <span aria-hidden="true" class="flow-number">03</span>
-<h3>Архив и журнал</h3>
-<p>Сохраняем исходные данные, параметры сеанса и версию ПО для повторной проверки.</p>
+<h3>Архив и воспроизводимость</h3>
+<p>Связываем исходные ряды, параметры сеанса, версию алгоритма и журнал событий. По этой записи можно повторить расчёт на исходном наборе и выяснить, какие настройки повлияли на результат.</p>
 </li>
 <li>
 <span aria-hidden="true" class="flow-number">04</span>
-<h3>Протоколы и обмен</h3>
-<p>Строим графики, формируем протокол по заданной форме и выгружаем результаты.</p>
+<h3>Результаты и протокол</h3>
+<p>Формируем таблицы и графики с единицами, условиями регистрации и применёнными поправками. Состав протокола и формат выгрузки определяем по методике и требованиям к обмену данными.</p>
 </li>
 </ol>
+</section>
+<section class="technical-notes" aria-labelledby="software-checks-title">
+  <h2 id="software-checks-title">Как проверяем расчёт</h2>
+  <dl>
+    <div><dt>Контрольные наборы</dt><dd>Сопоставляем результат программы с независимым расчётом по тем же исходным данным, единицам и правилам округления. Проверяем промежуточные значения, если по ним можно локализовать расхождение.</dd></div>
+    <div><dt>Граничные условия</dt><dd>Проверяем пропуски отсчётов, выход за диапазон преобразования, незавершённый цикл и восстановление связи. Для каждого случая согласуем реакцию установки и запись в журнале.</dd></div>
+    <div><dt>Проверка обновлений</dt><dd>Повторяем контрольные расчёты после изменения алгоритма, драйвера или формата данных. Сопоставляем расхождения с критериями, согласованными для конкретной задачи.</dd></div>
+  </dl>
 </section>
 <aside aria-labelledby="software-tools-title" class="software-tools">
 <span aria-hidden="true" class="path-icon path-icon-software"></span>
