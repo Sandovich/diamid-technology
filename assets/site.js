@@ -52,7 +52,7 @@ if (document.querySelector('.chart')) {
         context.moveTo(0, y);
         context.lineTo(width, y);
       }
-    context.strokeStyle = '#323b62';
+    context.strokeStyle = '#dcd7ec';
       context.stroke();
       context.beginPath();
       for (let step = 0; step <= 220; step++) {
@@ -63,7 +63,7 @@ if (document.querySelector('.chart')) {
         context.lineTo(7 + t * (width - 14), height * (1 - value));
       }
       context.lineWidth = 2;
-    context.strokeStyle = '#0cabf0';
+    context.strokeStyle = '#5039bf';
       context.stroke();
     }
 
