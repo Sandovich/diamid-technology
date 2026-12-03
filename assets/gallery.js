@@ -2,6 +2,7 @@ for (const gallery of document.querySelectorAll('[data-gallery]')) {
   const slides = [...gallery.querySelectorAll('[data-slide]')];
   const dots = [...gallery.querySelectorAll('[data-to]')];
   const status = gallery.querySelector('[data-gallery-status]');
+  const controls = gallery.querySelector('[data-gallery-controls]');
   let active = 0;
   let touchStart = null;
 
@@ -13,7 +14,7 @@ for (const gallery of document.querySelectorAll('[data-gallery]')) {
     for (const [position, dot] of dots.entries()) {
       dot.setAttribute('aria-pressed', String(position === active));
     }
-    status.textContent = slides[active].querySelector('h2, h3').textContent;
+    status.textContent = slides[active].querySelector('h1, h2, h3').textContent;
   }
 
   gallery.querySelector('[data-prev]').addEventListener('click', () => show(active - 1));
@@ -37,4 +38,5 @@ for (const gallery of document.querySelectorAll('[data-gallery]')) {
   });
   gallery.addEventListener('pointercancel', () => { touchStart = null; });
   show(0);
+  if (controls) controls.hidden = false;
 }
