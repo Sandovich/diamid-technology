@@ -107,53 +107,53 @@ if (document.querySelector('.chart')) {
     drawChart();
 }
 
-if (document.getElementById('compose')) {
-  const dialog = document.getElementById('compose');
-    const opener = document.getElementById('open-compose');
-    const form = document.getElementById('project-form');
-    const draft = document.getElementById('draft-text');
-    const status = document.getElementById('draft-status');
+const composer = document.getElementById('compose');
+if (composer) {
+  const form = document.getElementById('project-form');
+  const draft = document.getElementById('draft-text');
+  const status = document.getElementById('draft-status');
+  const draftLink = document.getElementById('draft-link');
+  const draftOutput = document.getElementById('draft-output');
 
-    if (typeof dialog.showModal === 'function') {
-      opener.hidden = false;
-      opener.addEventListener('click', () => dialog.showModal());
+  composer.hidden = false;
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const description = String(data.get('description')).trim();
+    if (!description) {
+      const input = document.getElementById('project-description');
+      input.setCustomValidity('Опишите измерительную задачу.');
+      input.reportValidity();
+      return;
     }
-    form.addEventListener('submit', event => {
-      event.preventDefault();
-      const data = new FormData(form);
-      const description = String(data.get('description')).trim();
-      if (!description) {
-        const input = document.getElementById('project-description');
-        input.setCustomValidity('Опишите измерительную задачу.');
-        input.reportValidity();
-        return;
-      }
-      const name = String(data.get('name')).trim();
-      const topic = String(data.get('topic'));
-      const message = ['Добрый день!', '', 'Направление — ' + topic, '', description];
-      if (name) message.push('', name);
-      draft.value = message.join('\n');
-      const email = document.getElementById('email-link').getAttribute('href');
-      const subjectLink = email + '?subject=' + encodeURIComponent(topic);
-      const messageLink = subjectLink + '&body=' + encodeURIComponent(draft.value);
-      const fitsInLink = messageLink.length <= 1800;
-      document.getElementById('draft-link').href = fitsInLink ? messageLink : subjectLink;
-      document.getElementById('draft-output').hidden = false;
-      status.textContent = fitsInLink ? '' : 'Скопируйте текст черновика и вставьте в письмо.';
-      document.getElementById('draft-link').focus();
-    });
-    form.addEventListener('input', event => {
-      if (event.target.id === 'project-description') event.target.setCustomValidity('');
-      document.getElementById('draft-output').hidden = true;
-    });
-    document.getElementById('copy-draft').addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(draft.value);
-        status.textContent = 'Текст скопирован.';
-      } catch {
-        draft.focus();
-        draft.select();
-        status.textContent = 'Текст выделен. Скопируйте его с клавиатуры или через меню.';
-      }
-    });
+
+    const name = String(data.get('name')).trim();
+    const topic = String(data.get('topic'));
+    const message = ['Добрый день!', '', 'Направление — ' + topic, '', description];
+    if (name) message.push('', name);
+    draft.value = message.join('\n');
+
+    const email = document.getElementById('email-link').getAttribute('href');
+    const subjectLink = email + '?subject=' + encodeURIComponent(topic);
+    const messageLink = subjectLink + '&body=' + encodeURIComponent(draft.value);
+    const fitsInLink = messageLink.length <= 1800;
+    draftLink.href = fitsInLink ? messageLink : subjectLink;
+    draftOutput.hidden = false;
+    status.textContent = fitsInLink ? '' : 'Скопируйте текст черновика и вставьте в письмо.';
+    draftLink.focus();
+  });
+  form.addEventListener('input', event => {
+    if (event.target.id === 'project-description') event.target.setCustomValidity('');
+    draftOutput.hidden = true;
+  });
+  document.getElementById('copy-draft').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(draft.value);
+      status.textContent = 'Текст скопирован.';
+    } catch {
+      draft.focus();
+      draft.select();
+      status.textContent = 'Текст выделен. Скопируйте его с клавиатуры или через меню.';
+    }
+  });
 }

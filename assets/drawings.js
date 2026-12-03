@@ -6,8 +6,16 @@ const drawingColors = {
   text: '#e5ebff'
 };
 
+const lightDrawingColors = {
+  outline: '#313954',
+  detail: '#69708a',
+  axis: '#8577bd',
+  dimension: '#5039bf',
+  text: '#252d45'
+};
+
 function drawingTools(context) {
-  const { outline, detail, axis, dimension, text } = drawingColors;
+  const { outline, detail, axis, dimension, text } = context.canvas.dataset.palette === 'light' ? lightDrawingColors : drawingColors;
   const path = (points, color = outline, dash = []) => {
     context.save();
     context.strokeStyle = color;

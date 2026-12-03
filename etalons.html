@@ -6,8 +6,8 @@
   <meta name="color-scheme" content="light">
   <meta name="description" content="Автоматизация измерительного цикла по методике эталона и сопоставление результатов с контрольными измерениями.">
   <title>ПО для эталонных комплексов — Диамид Технолоджи</title>
-  <link rel="stylesheet" href="assets/site.css">
-  <script src="assets/site.js" defer></script>
+  <link rel="stylesheet" href="assets/site.css?v=3">
+  <script src="assets/site.js?v=3" defer></script>
 </head>
 <body id="top">
   <a class="skip button" href="#content">Перейти к содержанию</a>
@@ -27,14 +27,14 @@
         <a href="application.html">Применение</a>
         <a href="docs.html">Документы</a>
         <details class="nav-group"><summary>Компания</summary><div class="nav-flyout">
-          <a href="about.html"><strong>О нас</strong><small>Профиль компании и опыт.</small></a>
+          <a href="about.html"><strong>О нас</strong><small>Специализация и направления работы.</small></a>
           <a href="workflow.html"><strong>Этапы работы</strong><small>От требований до передачи программы.</small></a>
           <a href="contacts.html"><strong>Контакты</strong><small>Телефон, почта и реквизиты.</small></a>
         </div></details>
       </nav>
-      <a class="button secondary small" href="contacts.html">Обсудить задачу <span aria-hidden="true">↗</span></a>
+      <a class="button small" href="contacts.html">Обсудить задачу <span aria-hidden="true">↗</span></a>
       <details class="mobile-menu">
-        <summary class="button secondary small"><span class="menu-icon" aria-hidden="true"></span>Меню</summary>
+        <summary class="button secondary menu-toggle" aria-label="Меню сайта"><span class="menu-icon" aria-hidden="true"></span></summary>
         <nav class="mobile-nav" aria-label="Основная навигация">
         <a href="index.html">Главная</a>
         <details class="nav-group is-current"><summary>ПО</summary><div class="nav-flyout">
@@ -49,7 +49,7 @@
         <a href="application.html">Применение</a>
         <a href="docs.html">Документы</a>
         <details class="nav-group"><summary>Компания</summary><div class="nav-flyout">
-          <a href="about.html"><strong>О нас</strong><small>Профиль компании и опыт.</small></a>
+          <a href="about.html"><strong>О нас</strong><small>Специализация и направления работы.</small></a>
           <a href="workflow.html"><strong>Этапы работы</strong><small>От требований до передачи программы.</small></a>
           <a href="contacts.html"><strong>Контакты</strong><small>Телефон, почта и реквизиты.</small></a>
         </div></details>
@@ -58,16 +58,16 @@
     </div>
   </header>
   <main id="content" tabindex="-1">
-<section class="section page-block" aria-labelledby="reference-title"><div class="wrap"><div class="reference reference-page" id="reference">
+<section class="section page-block" aria-labelledby="reference-title"><div class="wrap"><div class="reference reference-page etalon-layout" id="reference">
 <div>
-<p class="label code">ПО для эталонов единиц величин</p>
-<h1 id="reference-title">ПО для эталонных комплексов</h1>
+<p class="label code">Метрологическое ПО</p>
+<h1 id="reference-title">ПО для эталонов</h1>
 <p class="lead">Программа выполняет заданную последовательность операций, фиксирует условия сеанса и формирует результаты для проверки метрологом.</p>
-<ul>
-<li>Идентификация методик, параметров и версии ПО.</li>
-<li>Воспроизведение расчёта по сохранённым данным.</li>
-<li>Сопоставление с контрольными измерениями.</li>
-</ul>
+<dl class="etalon-checks">
+  <div><dt>Методика</dt><dd>Фиксация настроек измерения и версии ПО.</dd></div>
+  <div><dt>Расчёт</dt><dd>Воспроизведение результата по сохранённым данным.</dd></div>
+  <div><dt>Проверка</dt><dd>Сопоставление с контрольными измерениями.</dd></div>
+</dl>
 <div class="actions section-actions"><a class="button" href="contacts.html">Обсудить задачу <span aria-hidden="true">↗</span></a><a class="button secondary" href="software.html">Возможности ПО</a></div></div>
 <figure aria-labelledby="scope-caption" class="scope-view">
 <header><strong id="scope-caption">Пример работы измерительного ПО</strong><span class="caption">Демонстрационные данные</span></header>
@@ -83,7 +83,15 @@
 </div></div></section>
   </main>
   <footer>
-    <div class="wrap"><span>© 2026 ООО «Диамид Технолоджи»</span><a class="font-credit" href="assets/harmonyos-sans-license.txt">Шрифт HarmonyOS Sans © Huawei Device Co., Ltd.</a><a href="#top">Наверх ↑</a></div>
+    <div class="wrap">
+      <nav class="footer-nav" aria-label="Разделы сайта">
+        <a href="software.html">Разработка ПО</a>
+        <a href="application.html">Применение</a>
+        <a href="docs.html">Документы</a>
+        <a href="contacts.html">Контакты</a>
+      </nav>
+      <div class="footer-meta"><span>© 2026 ООО «Диамид Технолоджи»</span><a class="font-credit" href="assets/harmonyos-sans-license.txt">Шрифт HarmonyOS Sans © Huawei Device Co., Ltd.</a><a href="#top">Наверх ↑</a></div>
+    </div>
   </footer>
 
 </body>

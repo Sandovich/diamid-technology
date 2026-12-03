@@ -6,8 +6,8 @@
   <meta name="color-scheme" content="light">
   <meta name="description" content="Интеграция измерительной части прибора с ПО для оптических, тепловых измерений и измерительных стендов.">
   <title>Аналитическое приборостроение — Диамид Технолоджи</title>
-  <link rel="stylesheet" href="assets/site.css">
-  <script src="assets/site.js" defer></script>
+  <link rel="stylesheet" href="assets/site.css?v=3">
+  <script src="assets/site.js?v=3" defer></script>
   <script src="assets/drawings.js" defer></script>
 </head>
 <body id="top">
@@ -28,14 +28,14 @@
         <a href="application.html">Применение</a>
         <a href="docs.html">Документы</a>
         <details class="nav-group"><summary>Компания</summary><div class="nav-flyout">
-          <a href="about.html"><strong>О нас</strong><small>Профиль компании и опыт.</small></a>
+          <a href="about.html"><strong>О нас</strong><small>Специализация и направления работы.</small></a>
           <a href="workflow.html"><strong>Этапы работы</strong><small>От требований до передачи программы.</small></a>
           <a href="contacts.html"><strong>Контакты</strong><small>Телефон, почта и реквизиты.</small></a>
         </div></details>
       </nav>
-      <a class="button secondary small" href="contacts.html">Обсудить задачу <span aria-hidden="true">↗</span></a>
+      <a class="button small" href="contacts.html">Обсудить задачу <span aria-hidden="true">↗</span></a>
       <details class="mobile-menu">
-        <summary class="button secondary small"><span class="menu-icon" aria-hidden="true"></span>Меню</summary>
+        <summary class="button secondary menu-toggle" aria-label="Меню сайта"><span class="menu-icon" aria-hidden="true"></span></summary>
         <nav class="mobile-nav" aria-label="Основная навигация">
         <a href="index.html">Главная</a>
         <details class="nav-group"><summary>ПО</summary><div class="nav-flyout">
@@ -50,7 +50,7 @@
         <a href="application.html">Применение</a>
         <a href="docs.html">Документы</a>
         <details class="nav-group"><summary>Компания</summary><div class="nav-flyout">
-          <a href="about.html"><strong>О нас</strong><small>Профиль компании и опыт.</small></a>
+          <a href="about.html"><strong>О нас</strong><small>Специализация и направления работы.</small></a>
           <a href="workflow.html"><strong>Этапы работы</strong><small>От требований до передачи программы.</small></a>
           <a href="contacts.html"><strong>Контакты</strong><small>Телефон, почта и реквизиты.</small></a>
         </div></details>
@@ -61,7 +61,7 @@
   <main id="content" tabindex="-1">
 <section aria-labelledby="engineering-title" class="section page-block" id="engineering">
 <div class="wrap">
-<div class="section-heading">
+<div class="section-heading centered">
 <p class="label code">Аналитическое приборостроение</p>
 <h1 id="engineering-title">ПО для аналитических приборов</h1>
 <p class="lead">Прорабатываем всю цепочку измерения. Определяем состав оборудования, способ получения сигнала и формат выдачи результата.</p>
@@ -81,16 +81,6 @@
 </article>
 </div>
 <p class="caption engineering-caption">Иллюстрации измерительных установок</p>
-<div class="engineering-links">
-  <a class="application-link" href="application.html">
-    <img alt="" decoding="async" loading="lazy" src="assets/inspection-scene.webp" width="1672" height="941">
-    <span><strong>Контроль геометрии крыльчатки</strong><span>Измерительная установка и цифровая модель детали</span><span class="text-action">Посмотреть сценарий ↗</span></span>
-  </a>
-  <a class="application-link" href="equipment.html">
-    <img alt="" decoding="async" loading="lazy" src="assets/measurement-system-cutout.webp" width="1448" height="1086">
-    <span><strong>Системы и рабочее место</strong><span>Измерительный модуль, прибор и ПО оператора</span><span class="text-action">Посмотреть компоновки ↗</span></span>
-  </a>
-</div>
 <figure class="blueprint" aria-labelledby="blueprint-title">
   <header class="blueprint-heading">
     <div><p class="code">Компоновка установки</p><h2 id="blueprint-title">Схема оптического измерительного стенда</h2></div>
@@ -115,11 +105,29 @@
     <span>Компоновку и размеры определяют по техническому заданию.</span>
   </figcaption>
 </figure>
+<div class="engineering-links">
+  <a class="application-link" href="application.html">
+    <img alt="" decoding="async" loading="lazy" src="assets/inspection-scene.webp" width="1672" height="941">
+    <span><strong>Сценарии применения</strong><span>Применение ПО в приборах, установках и эталонных комплексах</span><span class="text-action">Посмотреть сценарии ↗</span></span>
+  </a>
+  <a class="application-link" href="equipment.html">
+    <img alt="" decoding="async" loading="lazy" src="assets/measurement-system-cutout.webp" width="1448" height="1086">
+    <span><strong>Системы и рабочее место</strong><span>Измерительный модуль, прибор и ПО оператора</span><span class="text-action">Посмотреть компоновки ↗</span></span>
+  </a>
+</div>
 <div class="actions section-actions"><a class="button" href="contacts.html">Обсудить интеграцию <span aria-hidden="true">↗</span></a><a class="button secondary" href="docs.html">Технические материалы</a></div></div>
 </section>
   </main>
   <footer>
-    <div class="wrap"><span>© 2026 ООО «Диамид Технолоджи»</span><a class="font-credit" href="assets/harmonyos-sans-license.txt">Шрифт HarmonyOS Sans © Huawei Device Co., Ltd.</a><a href="#top">Наверх ↑</a></div>
+    <div class="wrap">
+      <nav class="footer-nav" aria-label="Разделы сайта">
+        <a href="software.html">Разработка ПО</a>
+        <a href="application.html">Применение</a>
+        <a href="docs.html">Документы</a>
+        <a href="contacts.html">Контакты</a>
+      </nav>
+      <div class="footer-meta"><span>© 2026 ООО «Диамид Технолоджи»</span><a class="font-credit" href="assets/harmonyos-sans-license.txt">Шрифт HarmonyOS Sans © Huawei Device Co., Ltd.</a><a href="#top">Наверх ↑</a></div>
+    </div>
   </footer>
 
 <!-- Иллюстрации для этой страницы сгенерированы встроенным ImageGen.

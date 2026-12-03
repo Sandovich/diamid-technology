@@ -6,10 +6,10 @@
   <meta name="color-scheme" content="light">
   <meta name="description" content="Схема измерительного стенда, функциональная схема ПО и опросный лист для технического задания.">
   <title>Технические материалы — Диамид Технолоджи</title>
-  <link rel="stylesheet" href="assets/site.css">
-  <script src="assets/site.js" defer></script>
+  <link rel="stylesheet" href="assets/site.css?v=3">
+  <script src="assets/site.js?v=3" defer></script>
   <script src="assets/gallery.js" defer></script>
-  <script src="assets/drawings.js" defer></script>
+  <script src="assets/drawings.js?v=3" defer></script>
 </head>
 <body id="top">
   <a class="skip button" href="#content">Перейти к содержанию</a>
@@ -29,14 +29,14 @@
         <a href="application.html">Применение</a>
         <a href="docs.html" aria-current="page">Документы</a>
         <details class="nav-group"><summary>Компания</summary><div class="nav-flyout">
-          <a href="about.html"><strong>О нас</strong><small>Профиль компании и опыт.</small></a>
+          <a href="about.html"><strong>О нас</strong><small>Специализация и направления работы.</small></a>
           <a href="workflow.html"><strong>Этапы работы</strong><small>От требований до передачи программы.</small></a>
           <a href="contacts.html"><strong>Контакты</strong><small>Телефон, почта и реквизиты.</small></a>
         </div></details>
       </nav>
-      <a class="button secondary small" href="contacts.html">Обсудить задачу <span aria-hidden="true">↗</span></a>
+      <a class="button small" href="contacts.html">Обсудить задачу <span aria-hidden="true">↗</span></a>
       <details class="mobile-menu">
-        <summary class="button secondary small"><span class="menu-icon" aria-hidden="true"></span>Меню</summary>
+        <summary class="button secondary menu-toggle" aria-label="Меню сайта"><span class="menu-icon" aria-hidden="true"></span></summary>
         <nav class="mobile-nav" aria-label="Основная навигация">
         <a href="index.html">Главная</a>
         <details class="nav-group"><summary>ПО</summary><div class="nav-flyout">
@@ -51,7 +51,7 @@
         <a href="application.html">Применение</a>
         <a href="docs.html" aria-current="page">Документы</a>
         <details class="nav-group"><summary>Компания</summary><div class="nav-flyout">
-          <a href="about.html"><strong>О нас</strong><small>Профиль компании и опыт.</small></a>
+          <a href="about.html"><strong>О нас</strong><small>Специализация и направления работы.</small></a>
           <a href="workflow.html"><strong>Этапы работы</strong><small>От требований до передачи программы.</small></a>
           <a href="contacts.html"><strong>Контакты</strong><small>Телефон, почта и реквизиты.</small></a>
         </div></details>
@@ -62,25 +62,25 @@
   <main id="content" tabindex="-1">
 <section class="section page-block" aria-labelledby="docs-title">
   <div class="wrap">
-    <div class="section-heading">
+    <div class="section-heading centered">
       <p class="label code">Для подготовки проекта</p>
       <h1 id="docs-title">Технические материалы</h1>
       <p class="lead">Схемы помогают обсудить компоновку прибора и измерительный сценарий. Опросный лист собирает исходные данные для технического задания.</p>
     </div>
     <div class="docs-layout">
-      <figure class="blueprint docs-preview" data-gallery aria-labelledby="docs-preview-title">
+      <figure class="blueprint docs-preview drawing-light" data-gallery aria-labelledby="docs-preview-title">
         <header class="blueprint-heading"><h2 id="docs-preview-title">Предпросмотр схемы</h2></header>
       <div class="drawing-panel" data-slide data-active="true">
         <h3>Вид спереди</h3>
-        <canvas class="drawing" data-view="front" width="560" height="330" role="img" aria-label="Рама, два оптических модуля и измерительный канал"></canvas>
+        <canvas class="drawing" data-palette="light" data-view="front" width="560" height="330" role="img" aria-label="Рама, два оптических модуля и измерительный канал"></canvas>
       </div>
       <div class="drawing-panel" data-slide data-active="false">
         <h3>Вид сверху</h3>
-        <canvas class="drawing" data-view="top" width="420" height="210" role="img" aria-label="Положение модулей на основании и ось измерения"></canvas>
+        <canvas class="drawing" data-palette="light" data-view="top" width="420" height="210" role="img" aria-label="Положение модулей на основании и ось измерения"></canvas>
       </div>
       <div class="drawing-panel" data-slide data-active="false">
         <h3>Оптический узел</h3>
-        <canvas class="drawing" data-view="detail" width="420" height="210" role="img" aria-label="Круглый фланец, крепёжные отверстия и боковой вид"></canvas>
+        <canvas class="drawing" data-palette="light" data-view="detail" width="420" height="210" role="img" aria-label="Круглый фланец, крепёжные отверстия и боковой вид"></canvas>
       </div>
         <div class="gallery-controls">
     <button class="button" type="button" data-prev aria-label="Предыдущий кадр">←</button>
@@ -112,7 +112,15 @@
 </section>
   </main>
   <footer>
-    <div class="wrap"><span>© 2026 ООО «Диамид Технолоджи»</span><a class="font-credit" href="assets/harmonyos-sans-license.txt">Шрифт HarmonyOS Sans © Huawei Device Co., Ltd.</a><a href="#top">Наверх ↑</a></div>
+    <div class="wrap">
+      <nav class="footer-nav" aria-label="Разделы сайта">
+        <a href="software.html">Разработка ПО</a>
+        <a href="application.html">Применение</a>
+        <a href="docs.html">Документы</a>
+        <a href="contacts.html">Контакты</a>
+      </nav>
+      <div class="footer-meta"><span>© 2026 ООО «Диамид Технолоджи»</span><a class="font-credit" href="assets/harmonyos-sans-license.txt">Шрифт HarmonyOS Sans © Huawei Device Co., Ltd.</a><a href="#top">Наверх ↑</a></div>
+    </div>
   </footer>
 </body>
 </html>
