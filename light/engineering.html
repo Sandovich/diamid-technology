@@ -7,9 +7,9 @@
   <meta name="description" content="Подключаем аналитические приборы и измерительные стенды к ПО, настраиваем команды и передачу данных. Что нужно для оценки работ.">
   <title>Интеграция приборов с ПО — Диамид Технолоджи</title>
   <link rel="stylesheet" href="assets/site.css?v=7">
-  <link rel="stylesheet" href="assets/light.css?v=3">
+  <link rel="stylesheet" href="assets/light.css?v=8">
   <script src="assets/site.js?v=9" defer></script>
-  <script src="assets/drawings.js" defer></script>
+  <script src="assets/drawings.js?v=2" defer></script>
   <script src="assets/screens.js?v=3" defer></script>
   <script src="assets/gallery.js?v=4" defer></script>
 <link rel="stylesheet" href="assets/customer.css?v=1">
@@ -65,51 +65,36 @@
 <p class="label code">Аналитическое приборостроение</p>
 <h1 id="engineering-title">Интеграция приборов с ПО</h1>
 <p class="lead">Подключаем ваш аналитический прибор, контроллер или измерительный стенд к программе. Настраиваем передачу показаний и команд, проверяем обмен на контрольной записи и при испытаниях на установке.</p>
-</div><figure class="light-scene"><img alt="Узел позиционирования с оптическим элементом" fetchpriority="high" height="992" sizes="(max-width: 760px) calc(100vw - 40px), 560px" src="assets/engineering-assembly-light.webp" srcset="assets/engineering-assembly-light-800.webp 800w, assets/engineering-assembly-light.webp 1586w" width="1586"/><figcaption class="caption">Концептуальная иллюстрация</figcaption></figure></div>
+</div><figure class="light-scene"><img src="assets/electrical-channel-1440.webp" srcset="assets/electrical-channel-800.webp 800w, assets/electrical-channel-1440.webp 1440w" sizes="(max-width: 760px) calc(100vw - 40px), 600px" alt="Источник напряжения и многоканальный регистратор, соединённые измерительными проводами" width="1440" height="900" fetchpriority="high"><figcaption class="caption">Пример подключения регистратора к источнику напряжения</figcaption></figure></div>
 <section class="project-delivery"><h2>Подключение к вашему прибору</h2><p>Для оценки нужны модель прибора и контроллера, описание обмена или драйвера, версия ОС и пример выходного файла. Уточняем, какие команды доступны для управления, как передаются единицы и время и можно ли проверить обмен на стенде.</p><a class="text-action" href="contacts.html?topic=instrument">Обсудить подключение ↗</a></section>
-<figure aria-labelledby="blueprint-title" class="blueprint engineering-diagrams" data-gallery="">
+<figure aria-labelledby="blueprint-title" class="blueprint engineering-diagrams exchange-diagrams" data-gallery="">
 <header class="blueprint-heading">
-<div><p class="code">Компоновка установки</p><h2 id="blueprint-title">Схема оптического измерительного стенда</h2></div>
-<span class="caption">Условные проекции</span>
+<div><p class="code">Обмен с прибором</p><h2 id="blueprint-title">Как прибор связан с программой</h2></div>
+<span class="caption">Функциональные схемы</span>
 </header>
 <div class="blueprint-grid">
-<div class="drawing-panel drawing-main light-preview" data-active="true" data-slide="">
-<h3>Вид спереди</h3>
-<canvas aria-label="Спереди видны рама, основание, два оптических модуля и общий измерительный канал. Буквами L и H обозначены длина и высота." class="drawing" data-palette="light" data-view="front" height="330" role="img" width="560"></canvas><button class="button secondary small preview-trigger" data-preview="Вид спереди" hidden="" type="button">Увеличить схему <span aria-hidden="true">↗</span></button>
-</div>
-<div class="drawing-panel light-preview" data-active="false" data-slide="">
-<h3>Вид сверху</h3>
-<canvas aria-label="Сверху показаны продольная ось, направляющие и места установки оптических модулей. B обозначает ширину основания." class="drawing" data-palette="light" data-view="top" height="210" role="img" width="420"></canvas><button class="button secondary small preview-trigger" data-preview="Вид сверху" hidden="" type="button">Увеличить схему <span aria-hidden="true">↗</span></button>
-</div>
-<div class="drawing-panel light-preview" data-active="false" data-slide="">
-<h3>Оптический узел</h3>
-<canvas aria-label="Узел показан спереди и сбоку. На круглом фланце показаны отверстия крепления и оптическая ось. D обозначает диаметр фланца." class="drawing" data-palette="light" data-view="detail" height="210" role="img" width="420"></canvas><button class="button secondary small preview-trigger" data-preview="Оптический узел" hidden="" type="button">Увеличить схему <span aria-hidden="true">↗</span></button>
-</div>
+<div class="drawing-panel light-preview" data-active="true" data-slide><h3>Регистрация показаний</h3>
+<canvas class="drawing" data-view="channels" data-palette="light" width="408" height="216" role="img" aria-label="Программа принимает температуру, расход или напряжение и привязывает отсчёт к каналу, единице и времени."></canvas>
+<p>Драйвер читает показания в формате прибора. ПО сохраняет единицу величины и время отсчёта.</p><button class="button secondary small preview-trigger" data-preview="Регистрация показаний" hidden type="button">Увеличить схему <span aria-hidden="true">↗</span></button></div>
+<div class="drawing-panel light-preview" data-active="false" data-slide><h3>Управление циклом</h3>
+<canvas class="drawing" data-view="control" data-palette="light" width="408" height="216" role="img" aria-label="Команда пуска поступает из программы в контроллер. Ответ и состояние возвращаются в программу."></canvas>
+<p>После команды пуска ПО ждёт ответ контроллера. При потере связи отмечает событие в журнале.</p><button class="button secondary small preview-trigger" data-preview="Управление циклом" hidden type="button">Увеличить схему <span aria-hidden="true">↗</span></button></div>
+<div class="drawing-panel light-preview" data-active="false" data-slide><h3>От записи к протоколу</h3>
+<canvas class="drawing" data-view="session" data-palette="light" width="408" height="216" role="img" aria-label="Исходные отсчёты и параметры сохраняются в архиве сеанса. Расчёт для протокола опирается на эту запись."></canvas>
+<p>В протоколе результат связан с исходной серией и версией методики. Запись можно открыть для повторного расчёта.</p><button class="button secondary small preview-trigger" data-preview="От записи к протоколу" hidden type="button">Увеличить схему <span aria-hidden="true">↗</span></button></div>
 </div><div class="gallery-controls" data-gallery-controls="" hidden="">
 <button aria-label="Предыдущий кадр" class="button" data-prev="" type="button">←</button>
-<div class="gallery-dots"><button aria-label="Вид спереди" aria-pressed="true" data-to="" type="button"></button><button aria-label="Вид сверху" aria-pressed="false" data-to="" type="button"></button><button aria-label="Оптический узел" aria-pressed="false" data-to="" type="button"></button></div>
+<div class="gallery-dots"><button aria-label="Регистрация показаний" aria-pressed="true" data-to="" type="button"></button><button aria-label="Управление циклом" aria-pressed="false" data-to="" type="button"></button><button aria-label="От записи к протоколу" aria-pressed="false" data-to="" type="button"></button></div>
 <button aria-label="Следующий кадр" class="button" data-next="" type="button">→</button>
 </div><p aria-live="polite" class="sr-only" data-gallery-status=""></p>
-<figcaption class="blueprint-caption">
-<span><strong>L, B, H</strong> — длина, ширина и высота. <strong>D</strong> — диаметр фланца.</span>
-<span>Компоновку и размеры определяют по техническому заданию.</span>
-</figcaption>
+<figcaption class="blueprint-caption">Состав каналов, команды контроллера и поля протокола согласуем для вашей установки.</figcaption>
 </figure>
+<h2 class="integration-examples-title">Какие установки подключаем</h2>
 <div class="engineering-list">
-<article>
-<div class="equipment-shot"><img alt="Камера и объектив на оптической измерительной платформе" class="equipment-photo" decoding="async" height="1024" loading="lazy" src="assets/optical-system-cutout.webp" width="1536"/></div>
-<div class="equipment-copy"><span class="code">Оптика</span><h3>Оптические установки</h3><p>Получение кадров и сигналов, управление оптико-механическими узлами и расчёт по данным регистрации.</p></div>
-</article>
-<article>
-<div class="equipment-shot"><img alt="Условная измерительная камера и датчики" class="equipment-photo" decoding="async" height="992" loading="lazy" sizes="(max-width: 760px) calc(100vw - 40px), 600px" src="assets/thermal-measurement-light.webp" srcset="assets/thermal-measurement-light-800.webp 800w, assets/thermal-measurement-light.webp 1586w" width="1586"/></div>
-<div class="equipment-copy"><span class="code">Температура</span><h3>Тепловые измерения</h3><p>Сбор показаний датчиков, синхронизация с температурным циклом и представление результатов эксперимента.</p></div>
-</article>
-<article>
-<div class="equipment-shot"><img alt="Измерительный стенд с датчиком перемещения, образцом и модулем сбора данных" class="equipment-photo" decoding="async" height="1024" loading="lazy" src="assets/measurement-bench-cutout.webp" width="1536"/></div>
-<div class="equipment-copy"><span class="code">Интеграция</span><h3>Измерительные стенды</h3><p>Связь датчиков и исполнительных устройств с программой, автоматизация последовательности измерений.</p></div>
-</article>
+<article><div class="equipment-shot"><img src="assets/lab-dilatometer.webp" alt="Измерительный узел дилатометра с камерой нагрева и держателем образца" width="900" height="600" loading="lazy" decoding="async"></div><div class="equipment-copy"><h3>Дилатометрия</h3><p>Синхронизируем ряды температуры и изменения длины образца. Оператор получает кривую расширения и исходные отсчёты для проверки расчёта.</p></div></article>
+<article><div class="equipment-shot"><img src="assets/lab-gas-analyser.webp" alt="Проточная ячейка газоанализатора с входной и выходной линиями" width="900" height="600" loading="lazy" decoding="async"></div><div class="equipment-copy"><h3>Газовый анализ</h3><p>Связываем отклик анализатора с поданной смесью и этапом цикла. В архиве сохраняются исходный сигнал и условия регистрации.</p></div></article>
+<article><div class="equipment-shot"><img src="assets/lab-flow-bench.webp" alt="Два расходомера на общей линии сличения" width="900" height="600" loading="lazy" decoding="async"></div><div class="equipment-copy"><h3>Сличение расходомеров</h3><p>Сводим показания опорного и проверяемого приборов за один интервал. По каждой точке расхода ПО рассчитывает отклонение и сохраняет пару исходных значений.</p></div></article>
 </div>
-<p class="caption engineering-caption">Иллюстрации измерительных установок</p>
 <div class="engineering-links">
 <a class="application-link" href="application.html">
 

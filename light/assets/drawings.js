@@ -169,7 +169,77 @@ function flangeView(context) {
   path([[268, 157], [296, 157]], detail, [3, 3]);
 }
 
+// Functional layouts use logical ports and named records rather than physical dimensions.
+function exchangeDiagram(context, kind) {
+  const ink = '#232136', violet = '#6543b4', teal = '#007b90';
+  const box = (x, y, width, title, note) => {
+    context.fillStyle = '#fff';
+    context.strokeStyle = '#9b90b5';
+    context.lineWidth = 1.4;
+    context.beginPath();
+    context.roundRect(x, y, width, 54, 6);
+    context.fill();
+    context.stroke();
+    context.textAlign = 'center';
+    context.fillStyle = ink;
+    context.font = '650 16px "HarmonyOS Sans", sans-serif';
+    context.fillText(title, x + width / 2, y + 22);
+    context.fillStyle = '#5c566b';
+    context.font = '13px "HarmonyOS Sans", sans-serif';
+    context.fillText(note, x + width / 2, y + 41);
+  };
+  const route = (points, color = violet) => {
+    context.strokeStyle = color;
+    context.fillStyle = color;
+    context.lineWidth = 2;
+    context.beginPath();
+    for (const [x, y] of points) context.lineTo(x, y);
+    context.stroke();
+    const [x, y] = points.at(-1), [previousX, previousY] = points.at(-2);
+    const angle = Math.atan2(y - previousY, x - previousX);
+    context.save();
+    context.translate(x, y);
+    context.rotate(angle);
+    context.beginPath();
+    context.moveTo(0, 0);
+    context.lineTo(-7, -4);
+    context.lineTo(-7, 4);
+    context.fill();
+    context.restore();
+  };
+  if (kind === 'channels') {
+    box(12, 12, 146, 'Термометр', 'температура, °C');
+    box(12, 81, 146, 'Расходомер', 'расход, м³/ч');
+    box(12, 150, 146, 'Вольтметр', 'напряжение, В');
+    box(230, 81, 166, 'Программа', 'время · канал · единица');
+    route([[158,39],[195,39],[195,96],[230,96]]);
+    route([[158,108],[230,108]]);
+    route([[158,177],[195,177],[195,120],[230,120]]);
+  } else if (kind === 'control') {
+    box(12, 81, 145, 'Программа', 'цикл измерения');
+    box(251, 81, 145, 'Контроллер', 'состояние стенда');
+    route([[84,81],[84,49],[323,49],[323,80]]);
+    route([[323,135],[323,167],[84,167],[84,136]], teal);
+    context.font = '600 15px "HarmonyOS Sans", sans-serif';
+    context.fillStyle = violet;
+    context.fillText('Команда пуска', 203, 38);
+    context.fillStyle = teal;
+    context.fillText('Ответ и состояние', 203, 193);
+  } else {
+    box(12, 12, 154, 'Отсчёты', 'время и единицы');
+    box(12, 94, 154, 'Параметры', 'режим и методика');
+    box(235, 53, 160, 'Архив сеанса', 'исходная запись');
+    box(235, 150, 160, 'Протокол', 'расчёт и результат');
+    route([[166,39],[197,39],[197,70],[235,70]]);
+    route([[166,121],[197,121],[197,91],[235,91]]);
+    route([[315,107],[315,150]],teal);
+  }
+}
+
 const views = {
+  channels: { width: 408, height: 216, draw: context => exchangeDiagram(context, 'channels') },
+  control: { width: 408, height: 216, draw: context => exchangeDiagram(context, 'control') },
+  session: { width: 408, height: 216, draw: context => exchangeDiagram(context, 'session') },
   front: { width: 560, height: 330, draw: frontView },
   top: { width: 420, height: 210, draw: topView },
   detail: { width: 420, height: 210, draw: flangeView }
