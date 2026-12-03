@@ -312,4 +312,11 @@ if (referenceChart) {
     for (const value of [reference, average, deviation]) row.insertCell().textContent = tableNumber.format(value);
   }
   details.hidden = false;
+  for (const note of document.querySelectorAll('[data-reference-point]')) {
+    const point = referencePoints[Number(note.dataset.referencePoint)];
+    note.textContent = 'Среднее положение ' + tableNumber.format(point.average) +
+      ' мкм. Отклонение от опорного значения ' + tableNumber.format(point.deviation) +
+      ' мкм. Интервал усреднения от ' + axisNumber.format(2 * point.reference + .5) +
+      ' до ' + axisNumber.format(2 * point.reference + 1.5) + ' с, правая граница исключена.';
+  }
 }

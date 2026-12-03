@@ -4,11 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="description" content="Работа измерительной установки и ПО на примере оптического контроля детали.">
-  <title>Оптический контроль геометрии — Диамид Технолоджи</title>
+  <meta name="description" content="Температурные циклы, автоматизация измерительного стенда и контроль геометрии. Входные данные, работа ПО и результат измерения.">
+  <title>Применение измерительного ПО — Диамид Технолоджи</title>
   <link rel="stylesheet" href="assets/site.css?v=7">
   <link rel="stylesheet" href="assets/light.css?v=2">
-  <script src="assets/site.js?v=8" defer></script>
+  <script src="assets/site.js?v=9" defer></script>
+<link rel="stylesheet" href="assets/customer.css?v=1">
+<script defer src="assets/hairline-kernel.js"></script>
+<script defer src="assets/interactive-figure.js"></script>
+<script defer src="assets/thermal-cycle.js"></script>
 </head>
 <body id="top">
   <a class="skip button" href="#content">Перейти к содержанию</a>
@@ -68,6 +72,7 @@
 <img alt="Измеряемая поверхность и оптическое сечение" decoding="async" height="992" loading="lazy" sizes="(max-width: 760px) calc(100vw - 40px), 600px" src="assets/application-surface-light.webp" srcset="assets/application-surface-light-800.webp 800w, assets/application-surface-light.webp 1586w" width="1586"/><figcaption class="caption">Концептуальная иллюстрация</figcaption>
 </figure></div>
 
+<nav class="case-links" aria-label="Примеры измерительных задач"><a href="#thermal-cycle">Температурный цикл ↓</a><a href="#stand-cycle">Автоматизация стенда ↓</a><a href="#optical-control">Контроль геометрии ↓</a></nav>
 <div class="scenario-grid">
 <article class="scenario-card">
 <div class="scenario-art"><img alt="" decoding="async" height="992" loading="lazy" sizes="(max-width: 760px) calc(100vw - 40px), 600px" src="assets/engineering-assembly-light.webp" srcset="assets/engineering-assembly-light-800.webp 800w, assets/engineering-assembly-light.webp 1586w" width="1586"/></div>
@@ -75,7 +80,7 @@
 </article>
 <article class="scenario-card">
 <div class="scenario-art"><img alt="" decoding="async" height="992" loading="lazy" sizes="(max-width: 760px) calc(100vw - 40px), 600px" src="assets/thermal-measurement-light.webp" srcset="assets/thermal-measurement-light-800.webp 800w, assets/thermal-measurement-light.webp 1586w" width="1586"/></div>
-<div class="scenario-copy"><h2>Измерительные установки</h2><p>Измерительный цикл и контроль условий.</p><a class="text-action" href="equipment.html">Компоновки <span aria-hidden="true">↗</span></a></div>
+<div class="scenario-copy"><h2>Измерительные установки</h2><p>Измерительный цикл и контроль условий.</p><a class="text-action" href="#stand-cycle">Цикл стенда <span aria-hidden="true">↗</span></a></div>
 </article>
 <article class="scenario-card">
 <div class="scenario-art"><img alt="" decoding="async" height="992" loading="lazy" sizes="(max-width: 760px) calc(100vw - 40px), 600px" src="assets/etalons-optics-light.webp" srcset="assets/etalons-optics-light-800.webp 800w, assets/etalons-optics-light.webp 1586w" width="1586"/></div>
@@ -86,6 +91,19 @@
 <div class="scenario-copy"><h2>Контроль геометрии</h2><p>Сравнение измерений с цифровой моделью.</p><a class="text-action" href="#optical-control">Смотреть пример <span aria-hidden="true">↓</span></a></div>
 </article>
 </div>
+<section class="instrument-study" id="thermal-cycle" data-figure="thermal-cycle" aria-labelledby="thermal-cycle-title">
+<div class="instrument-stage" hidden role="img"></div>
+<div><h2 id="thermal-cycle-title">Регистрация температурного цикла</h2><p>В лабораторной установке важно сопоставить показания прибора с фактической температурой в каждой точке серии. Выберите часть измерительной ячейки.</p>
+<div class="part-switch" role="group" aria-label="Узлы схемы"><button hidden type="button" data-part>Термоблок</button><button hidden type="button" data-part>Образец</button><button hidden type="button" data-part>Датчик температуры</button></div>
+<div class="part-notes" aria-live="polite"><p data-part-note><strong>Термоблок.</strong> ПО передаёт регулятору уставки и регистрирует этапы нагрева, выдержки и охлаждения. Условие перехода определяет методика.</p><p data-part-note><strong>Образец.</strong> Сеанс связывает идентификатор образца с откликом измерительного канала и временем регистрации.</p><p data-part-note><strong>Датчик температуры.</strong> Отсчёты температуры привязываются к той же шкале времени. На выходе — температурная кривая, отклик прибора и отметки выдержек.</p></div>
+<a class="text-action" href="contacts.html?topic=instrument">Обсудить температурный цикл ↗</a></div></section>
+<article class="application-example" id="stand-cycle">
+<figure class="application-figure"><img src="assets/engineering-assembly-light-800.webp" width="800" height="500" loading="lazy" alt="Измерительный модуль с креплением рабочего узла"></figure>
+<div class="example-copy"><h2>Автоматизация измерительного стенда</h2><ol>
+<li>Оператор выбирает последовательность точек, диапазон и условия готовности каналов.</li>
+<li>ПО передаёт команды контроллеру и связывает каждый отсчёт с точкой, временем и состоянием установки.</li>
+<li>По завершении серии оператор получает первичный ряд, журнал событий и протокол. По журналу можно установить, на каком этапе прервался цикл.</li>
+</ol><a class="text-action" href="software.html#model-protocol">Посмотреть пример результата ↗</a></div></article>
 <article class="application-example" id="optical-control">
 <figure class="application-figure">
 <img alt="Фиолетовый веер и голубая линия выходят из центра оптического окна и падают на металлическую крыльчатку" decoding="async" height="992" loading="lazy" sizes="(max-width: 760px) calc(100vw - 40px), 600px" src="assets/impeller-control-light.webp" srcset="assets/impeller-control-light-800.webp 800w, assets/impeller-control-light.webp 1585w" width="1585"/><figcaption class="caption">Концептуальная иллюстрация</figcaption>

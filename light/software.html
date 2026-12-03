@@ -8,9 +8,13 @@
   <title>Разработка ПО — Диамид Технолоджи</title>
   <link rel="stylesheet" href="assets/site.css?v=7">
   <link rel="stylesheet" href="assets/light.css?v=2">
-  <script src="assets/site.js?v=8" defer></script>
-  <script src="assets/measurement.js?v=2" defer></script>
+  <script src="assets/site.js?v=9" defer></script>
+  <script src="assets/measurement.js?v=4" defer></script>
   <script src="assets/screens.js?v=3" defer></script>
+<link rel="stylesheet" href="assets/customer.css?v=1">
+<script defer src="assets/hairline-kernel.js"></script>
+<script defer src="assets/interactive-figure.js"></script>
+<script defer src="assets/measurement-chain.js"></script>
 </head>
 <body id="top">
   <a class="skip button" href="#content">Перейти к содержанию</a>
@@ -127,6 +131,15 @@
 </li>
 </ol>
 </section>
+<section class="instrument-study" id="measurement-chain" data-figure="measurement-chain" aria-labelledby="measurement-chain-title">
+<div class="instrument-stage" hidden role="img"></div>
+<div><h2 id="measurement-chain-title">От датчика до результата</h2><p>Выберите узел, чтобы проследить, какие данные программа получает, сохраняет и передаёт в протокол.</p>
+<div class="part-switch" role="group" aria-label="Узлы схемы"><button hidden type="button" data-part>Датчик</button><button hidden type="button" data-part>Сбор данных</button><button hidden type="button" data-part>Протокол</button></div>
+<div class="part-notes" aria-live="polite"><p data-part-note><strong>Датчик.</strong> На вход поступают показания канала перемещения. Единица величины и шкала времени сохраняются вместе с рядом.</p><p data-part-note><strong>Сбор данных.</strong> В модельном сеансе программа регистрирует 201 отсчёт за 10 секунд. Первичный ряд доступен для повторного расчёта.</p><p data-part-note><strong>Протокол.</strong> Программа вычисляет разность средних положений за два заданных интервала. В протоколе указаны оба средних и итоговое перемещение.</p></div>
+<a class="text-action" href="#model-protocol">Проверить расчёт по исходному ряду ↗</a></div></section>
+<section class="project-delivery" id="model-protocol"><h2>Проверить результат сеанса</h2>
+<p>В примере на экране перемещение составляет 1,24 мкм. Возьмите исходный ряд и усредните первые две секунды и интервал от 8 до 10 секунд. Правая граница каждого интервала исключена. Разность двух средних можно сверить с протоколом.</p>
+<div class="case-links"><a href="assets/docs/position-series.csv" download>Скачать исходный ряд · CSV</a><a href="assets/docs/position-protocol.pdf">Открыть модельный протокол · PDF</a></div></section>
 <section class="technical-notes" aria-labelledby="software-checks-title">
   <h2 id="software-checks-title">Как проверяем расчёт</h2>
   <dl>

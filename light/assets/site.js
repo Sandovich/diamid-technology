@@ -54,6 +54,10 @@ if (composer) {
   const status = document.getElementById('draft-status');
   const draftLink = document.getElementById('draft-link');
   const draftOutput = document.getElementById('draft-output');
+  const topicSelect = form.elements.namedItem('topic');
+  const topics = { instrument:'ПО для аналитического прибора', reference:'ПО для эталона', upgrade:'Модернизация программы' };
+  const selectedTopic = new URLSearchParams(location.search).get('topic');
+  if (Object.hasOwn(topics, selectedTopic)) topicSelect.value = topics[selectedTopic];
 
   composer.hidden = false;
   form.addEventListener('submit', event => {
