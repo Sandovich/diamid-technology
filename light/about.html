@@ -7,10 +7,9 @@
   <meta name="description" content="Диамид Технолоджи, Санкт-Петербург. Разработка и модернизация программного обеспечения для приборов и измерительных установок.">
   <title>О компании — Диамид Технолоджи</title>
   <link rel="stylesheet" href="assets/site.css?v=7">
-  <link rel="stylesheet" href="assets/light.css?v=5">
+  <link rel="stylesheet" href="assets/light.css?v=6">
   <script src="assets/site.js?v=9" defer></script>
-  <script src="assets/screens.js?v=3" defer></script>
-  <script src="assets/drawings.js" defer></script>
+  <script src="assets/measurement.js?v=5" defer></script>
 <link rel="stylesheet" href="assets/customer.css?v=1">
 </head>
 <body id="top">
@@ -68,30 +67,50 @@
 </div>
 </div>
 </div>
-<div class="section wrap">
-<header class="section-heading centered">
-<h2>Чем занимаемся</h2>
-<p class="lead">Связываем прибор, измерительную методику и данные в одном рабочем процессе.</p>
-</header>
-<div class="company-scope">
-<article>
-<figure class="about-diagram light-preview">
-<canvas aria-label="Условная проекция измерительного стенда" class="drawing" data-palette="light" data-view="front" height="330" role="img" width="560"></canvas>
-<figcaption class="caption">Фрагмент условной схемы</figcaption>
-<a class="text-action" href="engineering.html#blueprint-title">Смотреть схему ↗</a>
-</figure>
-<div><h3>Подключение приборов</h3><p>Определяем, как связать аналитический прибор, датчики и исполнительные устройства с измерительной программой.</p><a class="text-action" href="engineering.html">Приборная часть <span aria-hidden="true">↗</span></a></div>
-</article>
-<article>
-<figure class="light-preview"><div class="measurement-demo table-demo">
-<header class="demo-header"><strong>Архив измерений</strong></header>
-<table><thead><tr><th scope="col">Сеанс</th><th scope="col">Методика</th><th scope="col">Статус</th></tr></thead><tbody><tr><td>024</td><td>Смещение</td><td>Готов</td></tr><tr><td>023</td><td>Температура</td><td>Готов</td></tr><tr><td>022</td><td>Смещение</td><td>Готов</td></tr></tbody></table>
-<p class="demo-note">Пример записей архива</p></div><button class="button secondary small preview-trigger" data-preview="Архив измерений" hidden="" type="button">Увеличить экран <span aria-hidden="true">↗</span></button></figure>
-<div><h3>Программа и результат</h3><p>Разрабатываем ПО для управления измерением и обработки данных. При модернизации переносим согласованные расчёты и данные.</p><a class="text-action" href="software.html">Возможности ПО <span aria-hidden="true">↗</span></a></div>
-</article>
-</div>
-<div class="actions section-actions centered"><a class="button" href="contacts.html">Обсудить проект <span aria-hidden="true">↗</span></a><a class="button secondary" href="workflow.html">Этапы работы</a></div>
-</div>
+<section class="section wrap company-services" id="company-services" aria-labelledby="services-title">
+  <h2 id="services-title">Чем занимаемся</h2>
+  <div class="company-services-grid">
+    <article>
+      <div class="service-visual light-frame">
+        <img src="assets/hero-workstation-light-800.webp" width="800" height="500" alt="Рабочее место оператора с картой рельефа поверхности">
+        <div class="light-screen service-screen" aria-hidden="true">
+          <strong>Профиль поверхности</strong>
+          <canvas data-chart="surface" width="280" height="120"></canvas>
+        </div>
+      </div>
+      <h3><a href="software.html">Разработка измерительного ПО <span aria-hidden="true">↗</span></a></h3>
+      <p>Если оператор вручную запускает измерения и сводит результаты в таблицу, эти операции можно объединить. Пишем программу под прибор и методику лаборатории.</p>
+      <p class="service-outcome"><strong>Что получает лаборатория</strong>Измерительный цикл, расчёт и протокол, из которого можно открыть исходную запись.</p>
+      <a class="service-example" href="software.html#model-protocol">Посмотреть пример протокола</a>
+    </article>
+    <article>
+      <div class="service-visual">
+        <img src="assets/modernization-layers-light-800.webp" width="800" height="500" alt="Послойная схема переноса измерительных данных">
+      </div>
+      <h3><a href="modernization.html">Доработка действующего ПО <span aria-hidden="true">↗</span></a></h3>
+      <p>Добавляем функции в действующую программу и переносим архив при смене платформы. На контрольных записях сопоставляем расчёты до и после обновления.</p>
+      <p class="service-outcome"><strong>Что получает лаборатория</strong>Обновлённую программу и протокол сравнения версий с указанием расхождений.</p>
+      <details class="service-archive">
+        <summary class="service-example">Посмотреть пример архива</summary>
+        <table>
+          <caption>Пример записей измерений</caption>
+          <thead><tr><th scope="col">Сеанс</th><th scope="col">Величина</th><th scope="col">Статус</th></tr></thead>
+          <tbody><tr><td>024</td><td>Смещение</td><td>Завершён</td></tr><tr><td>023</td><td>Температура</td><td>Завершён</td></tr><tr><td>022</td><td>Смещение</td><td>Завершён</td></tr></tbody>
+        </table>
+      </details>
+    </article>
+    <article>
+      <div class="service-visual">
+        <img src="assets/equipment-modules-light-800.webp" width="800" height="500" alt="Измерительные модули с разъёмами подключения">
+      </div>
+      <h3><a href="engineering.html">Интеграция приборов <span aria-hidden="true">↗</span></a></h3>
+      <p>Подключаем приборы и контроллеры к рабочему месту оператора. По протоколу обмена настраиваем команды, чтение показаний и обработку потери связи.</p>
+      <p class="service-outcome"><strong>Что получает лаборатория</strong>Управление приборами из одного окна и журнал, по которому можно найти момент сбоя.</p>
+      <a class="service-example" href="engineering.html#blueprint-title">Посмотреть схему стенда</a>
+    </article>
+  </div>
+  <div class="actions section-actions"><a class="button" href="contacts.html">Обсудить проект <span aria-hidden="true">↗</span></a><a class="button secondary" href="workflow.html">Этапы работы</a></div>
+</section>
 </section>
 </main>
   <footer>
