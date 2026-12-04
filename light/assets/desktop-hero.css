@@ -10,10 +10,6 @@
     padding-block: 0;
   }
   .home-page .header-inner > .button { display: none; }
-  .home-page .header-inner .brand { gap: calc(8 * var(--reference-unit)); transform: translateY(calc(-2 * var(--reference-unit))); }
-  .home-page .header-inner .brand-symbol { width: calc(35 * var(--reference-unit)); }
-  .home-page .header-inner .brand-wordmark { font-size: calc(18 * var(--reference-unit)); }
-  .home-page .header-inner .brand-wordmark small { font-size: calc(9 * var(--reference-unit)); margin-top: 2px; }
   .home-page .menu {
     position: absolute;
     left: 52.3%;
