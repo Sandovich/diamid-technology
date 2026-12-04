@@ -44,7 +44,8 @@
 .light-home-figure > figcaption { text-align: center; padding: 8px 20px 21px; }
 .light-stage, .light-frame { position: relative; }
 .light-frame { isolation: isolate; }
-.light-frame > img { display: block; width: 100%; height: auto; mask-image: radial-gradient(ellipse 75% 69% at 50% 49%, #000 65%, transparent 100%); }
+.light-frame > picture { display: block; }
+.light-frame > picture > img, .light-frame > img { display: block; width: 100%; height: auto; mask-image: radial-gradient(ellipse 75% 69% at 50% 49%, #000 65%, transparent 100%); }
 .light-screen {
   position: absolute;
   inset: 19.758065% auto auto 23.833544%;
