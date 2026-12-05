@@ -1,0 +1,6 @@
+﻿.locale {display:inline-flex;align-items:center;gap:2px;white-space:nowrap;font-size:12px;font-weight:650;letter-spacing:.04em}
+.locale a {display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding-inline:5px;text-decoration:none;color:#514e60}
+.locale a[aria-current],.locale a:hover {color:#5036b5}
+.locale a[aria-current] {text-decoration:underline;text-underline-offset:4px}
+.locale span {color:#888494}
+@media(max-width:1100px){.locale{margin-inline-start:auto}}
